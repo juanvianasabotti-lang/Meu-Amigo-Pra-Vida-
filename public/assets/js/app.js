@@ -4,6 +4,18 @@
 import sb from "./sb.js";
 import { $, $$, esc, icons, initials, toast } from "./ui.js";
 
+// Retorno do login (Google ou link de e-mail) que caiu fora de /auth-callback:
+// quando o endereço de retorno não está na lista do Supabase, ele devolve para a
+// página inicial com ?code=. Sem isto o cadastro era criado mas a sessão nunca abria.
+{
+  const q = new URLSearchParams(location.search);
+  const h = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const isAuthReturn = q.has("code") || q.has("error_description") || h.has("access_token") || h.has("error_description");
+  if (isAuthReturn && location.pathname !== "/auth-callback" && location.pathname !== "/auth/callback") {
+    location.replace(`/auth-callback${location.search}${location.hash}`);
+  }
+}
+
 document.documentElement.classList.remove("no-js");
 document.documentElement.classList.add("js");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
