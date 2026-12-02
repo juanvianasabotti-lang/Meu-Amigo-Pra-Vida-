@@ -8,7 +8,7 @@ import {
   statusPill, confirmDialog, modal, masks, bindMasks, ufOptions, isValidPhone, isValidEmail, digits,
 } from "../ui.js";
 import { emptyState, photoUrl, coverPath } from "../components.js";
-import { processImage } from "../image.js";
+import { processImage, resizeImage } from "../image.js";
 import { CONFIG } from "../config.js";
 
 const TRAITS = ["Brincalhão", "Carinhoso", "Calmo", "Tímido", "Sociável", "Protetor", "Independente", "Curioso", "Dorminhoco", "Agitado", "Obediente", "Companheiro"];
@@ -371,6 +371,134 @@ function teamEventForm(ctx, ev, done) {
         toast(mode === "publicado" ? "Evento publicado na agenda!" : "Rascunho salvo.", "ok");
         m.close();
         done();
+      } catch (er) { toast(er.message, "bad", 6000); }
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Profissionais parceiros (aparecem na página Parceiros)
+// ---------------------------------------------------------------------------
+export async function partnerAdmin(view, ctx) {
+  const { data } = await sb.from("partner_highlights").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
+  const list = data || [];
+  view.innerHTML = `<div class="dash-title"><h1>Parceiros do site</h1><button class="btn btn-laranja btn-sm" type="button" data-new>${icons.plus} Adicionar parceiro</button></div>
+    <div class="notice info mb-3">${icons.info}<p>Profissionais e serviços que aparecem na página <a class="link" href="/parceiros#profissionais" target="_blank">Parceiros</a>, com as imagens de divulgação e o contato para as pessoas falarem direto. Admins e moderadores podem adicionar, editar, ocultar e remover.</p></div>
+    ${list.length ? `<div class="list">${list.map((p, i) => `<div class="list-item" data-pid="${esc(p.id)}">
+      <div class="thumb"><img src="${esc(p.images[0])}" alt=""></div>
+      <div><h3>${esc(p.name)}</h3><p>${p.active ? `<span class="chip chip-azul">No site</span>` : `<span class="chip">Oculto</span>`} · ${p.images.length} ${p.images.length === 1 ? "imagem" : "imagens"}${p.whatsapp ? ` · ${esc(masks.phone(p.whatsapp))}` : ""}</p></div>
+      <div class="actions">
+        ${i > 0 ? `<button class="btn btn-sm btn-ghost" type="button" data-move="-1" aria-label="Subir ${esc(p.name)}">↑</button>` : ""}
+        ${i < list.length - 1 ? `<button class="btn btn-sm btn-ghost" type="button" data-move="1" aria-label="Descer ${esc(p.name)}">↓</button>` : ""}
+        <button class="btn btn-sm btn-branco" type="button" data-edit>${icons.edit} Editar</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-toggle>${p.active ? "Ocultar" : "Mostrar"}</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-del aria-label="Remover ${esc(p.name)}">${icons.trash} Remover</button>
+      </div></div>`).join("")}</div>`
+    : emptyState({ title: "Nenhum parceiro cadastrado", text: "Adicione profissionais com as imagens de divulgação e o contato.", cta: `<button class="btn btn-laranja" type="button" data-new>Adicionar parceiro</button>` })}`;
+  const reload = () => partnerAdmin(view, ctx);
+  $$("[data-new]", view).forEach((b) => b.addEventListener("click", () => partnerForm(null, reload)));
+  $$("[data-pid]", view).forEach((row) => {
+    const idx = list.findIndex((x) => x.id === row.dataset.pid);
+    const p = list[idx];
+    $("[data-edit]", row).addEventListener("click", () => partnerForm(p, reload));
+    $("[data-toggle]", row).addEventListener("click", async () => {
+      try { await sb.from("partner_highlights").update({ active: !p.active }, { returning: false }).eq("id", p.id); toast(p.active ? "Parceiro oculto do site." : "Parceiro de volta no site!", "ok"); reload(); }
+      catch (er) { toast(er.message, "bad"); }
+    });
+    $$("[data-move]", row).forEach((b) => b.addEventListener("click", async () => {
+      const other = list[idx + Number(b.dataset.move)];
+      const order = list.map((x, i) => ({ id: x.id, o: i * 10 }));
+      const a1 = order[idx].o; order[idx].o = order[idx + Number(b.dataset.move)].o; order[idx + Number(b.dataset.move)].o = a1;
+      try {
+        for (const x of [p, other]) await sb.from("partner_highlights").update({ sort_order: order.find((o) => o.id === x.id).o }, { returning: false }).eq("id", x.id);
+        for (const x of order.filter((o) => o.id !== p.id && o.id !== other.id)) await sb.from("partner_highlights").update({ sort_order: x.o }, { returning: false }).eq("id", x.id);
+        reload();
+      } catch (er) { toast(er.message, "bad"); }
+    }));
+    $("[data-del]", row).addEventListener("click", async () => {
+      if (!(await confirmDialog({ title: `Remover ${p.name}?`, message: "O parceiro sai da página Parceiros e as imagens enviadas pelo painel são apagadas. Para tirar só por um tempo, use Ocultar.", confirmText: "Remover", danger: true }))) return;
+      try {
+        await sb.from("partner_highlights").delete().eq("id", p.id);
+        const paths = p.images.map((u) => u.split("/object/public/partner-media/")[1]).filter(Boolean);
+        if (paths.length) await sb.storage.remove("partner-media", paths).catch(() => {});
+        toast("Parceiro removido.", "ok"); reload();
+      } catch (er) { toast(er.message, "bad"); }
+    });
+  });
+}
+
+function partnerForm(p0, done) {
+  const p = p0 || { images: [], active: true };
+  let images = [...p.images];
+  const novas = [];
+  const body = document.createElement("form");
+  body.className = "form";
+  body.noValidate = true;
+  body.innerHTML = `
+    <div class="field"><label for="pa-name">Nome do profissional ou empresa <span class="req">*</span></label><input class="input" id="pa-name" name="name" maxlength="120" value="${esc(p.name || "")}"></div>
+    <div class="field"><label for="pa-head">Especialidade</label><input class="input" id="pa-head" name="headline" maxlength="160" value="${esc(p.headline || "")}" placeholder="Ex.: Consultoria comportamental e cuidados pets"></div>
+    <div class="field"><label for="pa-desc">Descrição</label><textarea class="textarea" id="pa-desc" name="description" maxlength="1500" placeholder="Serviços, experiência, como funciona o atendimento.">${esc(p.description || "")}</textarea></div>
+    <div class="form-row"><div class="field"><label for="pa-reg">Região de atendimento</label><input class="input" id="pa-reg" name="region" maxlength="120" value="${esc(p.region || "")}" placeholder="Ex.: ABC Paulista"></div>
+      <div class="field"><label for="pa-wa">WhatsApp</label><input class="input" id="pa-wa" name="whatsapp" inputmode="tel" data-mask="phone" value="${esc(p.whatsapp ? masks.phone(p.whatsapp) : "")}" placeholder="(11) 99999-9999"></div></div>
+    <div class="form-row"><div class="field"><label for="pa-ig">Instagram</label><input class="input" id="pa-ig" name="instagram" maxlength="31" value="${esc(p.instagram ? "@" + p.instagram : "")}" placeholder="@perfil"></div>
+      <div class="field"><label for="pa-site">Site (https://)</label><input class="input" id="pa-site" name="website" type="url" maxlength="300" value="${esc(p.website || "")}"></div></div>
+    <div class="field"><span class="label">Imagens de divulgação <span class="req">*</span> <span class="muted small">(até 6: cartaz, tabela de serviços…)</span></span>
+      <div class="photo-grid" data-imgs></div></div>
+    <label class="check"><input type="checkbox" name="active" ${p.active ? "checked" : ""}> Mostrar na página Parceiros</label>
+    <label class="check"><input type="checkbox" name="ok" ${p0 ? "checked" : ""}> O parceiro autorizou divulgar estas imagens e o contato no site. <span class="req">*</span></label>
+    <div class="flex gap-1 wrap" style="justify-content:flex-end"><button class="btn btn-ghost" type="button" data-close>Cancelar</button><button class="btn btn-laranja" type="submit">${p0 ? "Salvar alterações" : "Adicionar parceiro"}</button></div>`;
+  const m = modal({ title: p0 ? `Editar ${p.name}` : "Adicionar parceiro", body, wide: true });
+  bindMasks(body);
+  const renderImgs = () => {
+    const tiles = images.map((src, i) => `<div class="photo-tile"><img src="${esc(src)}" alt="Imagem ${i + 1}"><div class="tile-actions"><span></span><button type="button" data-rm-img="${i}">Remover</button></div></div>`);
+    const pend = novas.map((b, i) => `<div class="photo-tile"><img src="${URL.createObjectURL(b)}" alt="Nova imagem ${i + 1}"><span class="chip chip-azul cover-tag">Nova</span><div class="tile-actions"><span></span><button type="button" data-rm-new="${i}">Remover</button></div></div>`);
+    $("[data-imgs]", body).innerHTML = tiles.join("") + pend.join("") + (images.length + novas.length < 6 ? `<label class="photo-add">${icons.camera}<span>Adicionar imagem</span><input type="file" accept="image/*" data-add-img></label>` : "");
+    $("[data-add-img]", body)?.addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try { const blob = await resizeImage(f); if (blob.size > 5 * 1024 * 1024) throw new Error("Imagem muito grande (máximo 5 MB)."); novas.push(blob); renderImgs(); }
+      catch (er) { toast(er.message, "bad"); }
+    });
+    $$("[data-rm-img]", body).forEach((b) => b.addEventListener("click", () => { images.splice(Number(b.dataset.rmImg), 1); renderImgs(); }));
+    $$("[data-rm-new]", body).forEach((b) => b.addEventListener("click", () => { novas.splice(Number(b.dataset.rmNew), 1); renderImgs(); }));
+  };
+  renderImgs();
+  body.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors(body);
+    const v = Object.fromEntries(new FormData(body).entries());
+    let ok = true;
+    const err = (n, msg) => { ok = false; setFieldError(body.querySelector(`[name=${n}]`), msg); };
+    if ((v.name || "").trim().length < 2) err("name", "Informe o nome.");
+    if (digits(v.whatsapp) && !isValidPhone(v.whatsapp)) err("whatsapp", "WhatsApp com DDD, ex.: (11) 99999-9999.");
+    const ig = (v.instagram || "").trim().replace(/^@/, "");
+    if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) err("instagram", "Use só o nome do perfil, ex.: @perfil.");
+    if (v.website && !/^https:\/\//i.test(v.website)) err("website", "Use um link que comece com https://");
+    if (!body.ok.checked) err("ok", "Confirme a autorização do parceiro.");
+    if (images.length + novas.length === 0) { ok = false; toast("Adicione pelo menos uma imagem.", "bad"); }
+    if (!ok) { focusFirstError(body); return; }
+    await withLoading(e.submitter || $('button[type="submit"]', body), async () => {
+      try {
+        const enviadas = [];
+        for (const blob of novas) {
+          const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;
+          await sb.storage.upload("partner-media", path, blob, { contentType: blob.type });
+          enviadas.push(sb.storage.publicUrl("partner-media", path));
+        }
+        const row = {
+          name: v.name.trim(), headline: v.headline?.trim() || null, description: v.description?.trim() || null,
+          region: v.region?.trim() || null, whatsapp: digits(v.whatsapp) || null, instagram: ig || null,
+          website: v.website?.trim() || null, images: [...images, ...enviadas], active: body.active.checked,
+        };
+        if (p0) {
+          await sb.from("partner_highlights").update(row, { returning: false }).eq("id", p0.id);
+          const removidas = p0.images.filter((u) => !images.includes(u)).map((u) => u.split("/object/public/partner-media/")[1]).filter(Boolean);
+          if (removidas.length) await sb.storage.remove("partner-media", removidas).catch(() => {});
+        } else {
+          await sb.from("partner_highlights").insert({ ...row, sort_order: 9999 }, { returning: false });
+        }
+        toast(p0 ? "Parceiro atualizado!" : "Parceiro adicionado na página Parceiros!", "ok");
+        m.close(); done();
       } catch (er) { toast(er.message, "bad", 6000); }
     });
   });

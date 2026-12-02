@@ -6,7 +6,7 @@ import {
 } from "../ui.js";
 import { emptyState, errorState, photoUrl } from "../components.js";
 import { processImage } from "../image.js";
-import { teamAnimals, teamEvents } from "./admin-cadastro.js";
+import { teamAnimals, teamEvents, partnerAdmin } from "./admin-cadastro.js";
 
 const view = $("[data-view]");
 let ctx;
@@ -16,6 +16,7 @@ const routes = {
   fila, organizacoes, animais, eventos, blog, contatos, lgpd, equipe, auditoria,
   "equipe-animais": () => teamAnimals(view, ctx, { admin }),
   "equipe-eventos": () => teamEvents(view, ctx, { admin }),
+  "parceiros-site": () => partnerAdmin(view, ctx),
 };
 async function route() {
   const name = routes[location.hash.slice(1)] ? location.hash.slice(1) : "fila";

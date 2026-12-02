@@ -3,7 +3,7 @@ import { observeReveal, photos } from "../app.js";
 import sb from "../sb.js";
 import {
   $, $$, esc, noindex, icons, L, ufOptions, slugFromPath, markdown, fmtDateLong, fmtDateTime, toast, withLoading,
-  setFieldError, clearErrors, focusFirstError, isValidEmail, masks, qs,
+  setFieldError, clearErrors, focusFirstError, isValidEmail, masks, qs, modal,
 } from "../ui.js";
 import {
   orgCard, bindCopy, pixBox, orgLogo, eventCard, postCard, petCard, bindFavorites, ANIMAL_CARD_COLS,
@@ -75,6 +75,44 @@ async function listOrgs(box, { ong, q = "", uf = "", pixOnly = false }) {
     bindCopy(box);
   } catch (e) { box.style.display = "block"; box.innerHTML = errorState(e); if (count) count.textContent = ""; }
   done(box);
+}
+
+// Profissionais parceiros cadastrados pela equipe (página Parceiros)
+async function partnerHighlights() {
+  const sec = $("[data-highlights-section]");
+  const box = $("[data-highlights]");
+  if (!sec || !box) return;
+  let data;
+  try {
+    ({ data } = await sb.from("partner_highlights").select("id,name,headline,description,images,whatsapp,instagram,website,region")
+      .eq("active", true).order("sort_order", { ascending: true }).order("created_at", { ascending: true }));
+  } catch { return; }
+  if (!data?.length) return;
+  box.innerHTML = data.map((p) => {
+    const tel = p.whatsapp ? p.whatsapp.replace(/^55/, "") : "";
+    const msg = encodeURIComponent(`Olá, ${p.name}! Vi seus serviços no site Meu Amigo pra Vida e gostaria de um orçamento.`);
+    return `<article class="destaque" data-reveal="up">
+      <div class="destaque-imgs">${p.images.map((src, i) => `<button type="button" data-zoom="${esc(src)}" aria-label="Ampliar imagem ${i + 1} de ${esc(p.name)}"><img src="${esc(src)}" alt="${i === 0 ? `Divulgação de ${esc(p.name)}` : `Serviços e valores de ${esc(p.name)}`}" loading="lazy"></button>`).join("")}</div>
+      <div>
+        <h3>${esc(p.name)}</h3>
+        ${p.headline ? `<p class="headline">${esc(p.headline)}</p>` : ""}
+        ${p.region ? `<p class="regiao">${icons.pin} ${esc(p.region)}</p>` : ""}
+        ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
+        <div class="flex gap-1 wrap">
+          ${tel ? `<a class="btn btn-laranja" href="https://wa.me/55${esc(tel)}?text=${msg}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} ${esc(masks.phone(tel))}</a>` : ""}
+          ${p.instagram ? `<a class="btn btn-branco" href="https://instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener noreferrer">${icons.instagram} @${esc(p.instagram)}</a>` : ""}
+          ${p.website ? `<a class="btn btn-ghost" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${icons.globe} Site</a>` : ""}
+        </div>
+      </div></article>`;
+  }).join("");
+  sec.classList.remove("hidden");
+  $$("[data-zoom]", box).forEach((b) => b.addEventListener("click", () => {
+    const body = document.createElement("div");
+    body.className = "destaque-zoom";
+    body.innerHTML = `<img src="${esc(b.dataset.zoom)}" alt="">`;
+    modal({ title: b.closest(".destaque").querySelector("h3").textContent, body, wide: true });
+  }));
+  observeReveal?.(box);
 }
 
 function setupOrgList(ong) {
@@ -347,7 +385,7 @@ function contactPage() {
 switch (page) {
   case "doar": listOrgs($('[data-list="ongs-pix"]'), { ong: true, pixOnly: true }); break;
   case "ongs": setupOrgList(true); break;
-  case "parceiros": setupOrgList(false); break;
+  case "parceiros": setupOrgList(false); partnerHighlights(); break;
   case "organizacao": orgPage(); break;
   case "eventos": eventsPage(); break;
   case "evento": eventPage(); break;

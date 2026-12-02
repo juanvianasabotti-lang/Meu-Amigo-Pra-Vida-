@@ -1547,3 +1547,19 @@ html:not(.no-js) .foto[data-photo]:not(.is-in) > :not(img) { opacity: 0; }
   .termo-local { break-inside: avoid; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------------------------------------------------------------------------
+   Profissionais parceiros (página Parceiros)
+   --------------------------------------------------------------------------- */
+.destaques { display: grid; gap: 28px; margin-top: 28px; }
+.destaque { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: start; background: #fff; border-radius: 28px; padding: clamp(16px, 2.6vw, 30px); }
+.destaque-imgs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.destaque-imgs button { display: block; padding: 0; border: 0; background: var(--creme); border-radius: 18px; overflow: hidden; cursor: zoom-in; }
+.destaque-imgs img { display: block; width: 100%; height: auto; }
+.destaque h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 6px; }
+.destaque .headline { font-weight: 700; color: var(--laranja); margin: 0 0 12px; }
+.destaque .regiao { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; color: var(--muted); margin-bottom: 12px; }
+.destaque .regiao .icon { width: 1.1em; height: 1.1em; }
+.destaque .desc { white-space: pre-line; margin: 0 0 18px; }
+.destaque-zoom img { display: block; width: 100%; height: auto; border-radius: 14px; }
+@media (max-width: 760px) { .destaque { grid-template-columns: 1fr; } }

@@ -148,4 +148,20 @@ export async function processImage(file, { aspect = 4 / 5, width = 1200, title =
     });
   });
 }
+/**
+ * Converte para WebP sem recortar, limitando o maior lado (cartazes, tabelas de serviços).
+ * @param {File} file
+ * @returns {Promise<Blob>}
+ */
+export async function resizeImage(file, { maxSide = 1800, quality = 0.86 } = {}) {
+  const bmp = await loadBitmap(file);
+  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Não foi possível processar a imagem."))), "image/webp", quality));
+}
+
 export { esc };
