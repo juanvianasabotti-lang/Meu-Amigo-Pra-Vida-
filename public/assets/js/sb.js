@@ -394,7 +394,7 @@ class Query {
 const storage = {
   publicUrl(bucket, path) {
     if (!path) return "";
-    if (/^https?:\/\//.test(path)) return path;
+    if (/^https?:\/\//.test(path) || path.startsWith("/assets/")) return path;
     return `${base()}/storage/v1/object/public/${bucket}/${path.split("/").map(enc).join("/")}`;
   },
   async upload(bucket, path, blob, { upsert = false, contentType } = {}) {
