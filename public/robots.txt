@@ -1,7 +1,31 @@
-# Meu Amigo pra Vida
-# Buscadores e assistentes de IA podem ler todo o site. Páginas de conta, painel,
-# login e cadastro ficam fora dos resultados com a meta robots noindex (por isso não
-# são bloqueadas aqui: o buscador precisa abri-las para ler o noindex).
+# Meu Amigo pra Vida · adoção e doação responsável de cães e gatos
+# Buscadores e assistentes de IA são bem-vindos: queremos que mais gente encontre
+# um amigo para adotar. Conta, painel, login e cadastro saem dos resultados pela
+# meta robots noindex (não são bloqueados aqui de propósito: o robô precisa ler o noindex).
+
+# Busca e respostas em tempo real
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: DuckAssistBot
+User-agent: YandexBot
+Allow: /
+
+# Modelos de IA (para que conheçam a causa e a marca)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+Allow: /
+
 User-agent: *
 Allow: /
 

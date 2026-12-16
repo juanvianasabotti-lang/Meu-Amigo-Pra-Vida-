@@ -7,8 +7,24 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap?t=index"
+    },
+    {
+      "source": "/sitemap-animais.xml",
+      "destination": "/api/sitemap?t=animais"
+    },
+    {
+      "source": "/sitemap-ongs.xml",
+      "destination": "/api/sitemap?t=ongs"
+    },
+    {
+      "source": "/sitemap-eventos.xml",
+      "destination": "/api/sitemap?t=eventos"
+    },
+    {
       "source": "/adote/:slug",
-      "destination": "/animal"
+      "destination": "/api/render?t=animal&slug=:slug"
     },
     {
       "source": "/adotar/:slug",
@@ -16,11 +32,11 @@
     },
     {
       "source": "/organizacao/:slug",
-      "destination": "/organizacao"
+      "destination": "/api/render?t=org&slug=:slug"
     },
     {
       "source": "/eventos/:slug",
-      "destination": "/evento"
+      "destination": "/api/render?t=evento&slug=:slug"
     },
     {
       "source": "/blog/:slug",
@@ -108,6 +124,30 @@
           "value": "text/plain; charset=utf-8"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "amigopravida.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/render.js": {
+      "includeFiles": "public/{animal,organizacao,evento,404}.html",
+      "maxDuration": 10
+    },
+    "api/sitemap.js": {
+      "maxDuration": 10
+    }
+  }
 }

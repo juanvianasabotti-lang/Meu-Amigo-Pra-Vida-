@@ -42,7 +42,10 @@ DESCRIPTION = ("Plataforma de adoção e doação de cães e gatos que conecta p
                "verificados e a empresas do setor pet.")
 # Páginas públicas: recebem link canônico e entram no sitemap
 PUBLIC_PAGES = {"index", "adote", "doar", "ongs", "parceiros", "eventos", "blog", "sobre", "contato",
-                "privacidade", "termos", "links", "termo-adocao"}
+                "privacidade", "termos", "termo-adocao", "como-adotar", "como-doar-um-animal",
+                "perguntas-frequentes", "encontrei-um-animal"}
+# Páginas que recebem a ficha completa da organização (as demais levam só a referência)
+ENTITY_PAGES = {"index", "sobre"}
 # Páginas de entrada que tocam a abertura animada do logo (uma vez por sessão; veja intro-gate.js).
 # Artigos, animais, ONGs e eventos ficam de fora: são os links que chegam pelos buscadores.
 INTRO_PAGES = {"index", "adote", "doar", "ongs", "parceiros", "eventos", "blog", "sobre", "links"}
@@ -145,19 +148,58 @@ def json_ld(obj) -> str:
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
 
 
-def global_jsonld() -> str:
-    org = {
-        "@context": "https://schema.org", "@type": "Organization", "@id": SITE_URL + "/#organizacao",
-        "name": SITE, "alternateName": ALT_NAMES, "url": SITE_URL + "/",
-        "logo": SITE_URL + "/assets/img/logo-512.png", "image": SITE_URL + "/assets/img/og-image.jpg",
-        "description": DESCRIPTION, "sameAs": SOCIAL,
-    }
-    site = {
-        "@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#site",
-        "name": SITE, "alternateName": ALT_NAMES, "url": SITE_URL + "/", "inLanguage": "pt-BR",
-        "description": DESCRIPTION, "publisher": {"@id": SITE_URL + "/#organizacao"},
-    }
-    return json_ld([org, site])
+def global_jsonld(name: str = "index", body: str = "", title: str = "") -> str:
+    org_ref = {"@id": SITE_URL + "/#organizacao"}
+    if name in ENTITY_PAGES:
+        org = {
+            "@context": "https://schema.org", "@type": "Organization", "@id": SITE_URL + "/#organizacao",
+            "name": SITE, "alternateName": ALT_NAMES, "url": SITE_URL + "/",
+            "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/logo-512.png", "width": 512, "height": 512},
+            "image": SITE_URL + "/assets/img/og-image.jpg", "description": DESCRIPTION,
+            "email": "ola@meuamigopravida.com.br",
+            "address": {"@type": "PostalAddress", "addressLocality": "Diadema", "addressRegion": "SP", "addressCountry": "BR"},
+            "areaServed": [{"@type": "State", "name": "São Paulo"}, {"@type": "Country", "name": "Brasil"}],
+            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "ola@meuamigopravida.com.br",
+                             "availableLanguage": "pt-BR", "areaServed": "BR"},
+            "knowsAbout": ["adoção de cães", "adoção de gatos", "adoção responsável", "doação de animais",
+                           "ONGs de proteção animal", "castração", "bem-estar animal"],
+            "foundingDate": "2026", "sameAs": SOCIAL,
+        }
+        site = {
+            "@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#site",
+            "name": SITE, "alternateName": ALT_NAMES, "url": SITE_URL + "/", "inLanguage": "pt-BR",
+            "description": DESCRIPTION, "publisher": org_ref,
+        }
+        items = [org, site]
+    else:
+        items = [{"@context": "https://schema.org", "@type": "WebPage", "@id": SITE_URL + page_path(name) + "#pagina",
+                  "url": SITE_URL + page_path(name), "name": title or SITE, "inLanguage": "pt-BR",
+                  "isPartOf": {"@id": SITE_URL + "/#site", "@type": "WebSite", "name": SITE, "url": SITE_URL + "/"},
+                  "publisher": {"@id": SITE_URL + "/#organizacao", "@type": "Organization", "name": SITE, "url": SITE_URL + "/"}}]
+        if name != "index":
+            items.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": title or SITE, "item": SITE_URL + page_path(name)}]})
+    faq = faq_items(body)
+    if faq:
+        items.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    return json_ld(items)
+
+
+FAQ_RE = re.compile(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", re.S)
+
+
+def faq_items(body: str) -> list:
+    """Perguntas e respostas visíveis (<details> com .faq-body) viram FAQPage, útil para buscadores e IAs."""
+    out = []
+    for q, a in FAQ_RE.findall(body or ""):
+        if "faq-body" not in a:
+            continue
+        txt = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+        if txt(q) and txt(a):
+            out.append((txt(q), txt(a)))
+    return out
 
 
 def fill(template: str, values: dict) -> str:
@@ -488,12 +530,20 @@ def blog_cards(posts: list) -> str:
 
 
 def build_robots() -> None:
-    (OUT / "robots.txt").write_text(
-        "# Meu Amigo pra Vida\n"
-        "# Buscadores e assistentes de IA podem ler todo o site. Páginas de conta, painel,\n"
-        "# login e cadastro ficam fora dos resultados com a meta robots noindex (por isso não\n"
-        "# são bloqueadas aqui: o buscador precisa abri-las para ler o noindex).\n"
-        "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8")
+    bots_busca = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
+                  "PerplexityBot", "Perplexity-User", "Applebot", "DuckAssistBot", "YandexBot"]
+    bots_modelos = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Meta-ExternalAgent"]
+    lines = [
+        "# Meu Amigo pra Vida · adoção e doação responsável de cães e gatos",
+        "# Buscadores e assistentes de IA são bem-vindos: queremos que mais gente encontre",
+        "# um amigo para adotar. Conta, painel, login e cadastro saem dos resultados pela",
+        "# meta robots noindex (não são bloqueados aqui de propósito: o robô precisa ler o noindex).",
+        "",
+        "# Busca e respostas em tempo real",
+    ] + ["User-agent: %s" % b for b in bots_busca] + ["Allow: /", "", "# Modelos de IA (para que conheçam a causa e a marca)"] \
+      + ["User-agent: %s" % b for b in bots_modelos] + ["Allow: /", "", "User-agent: *", "Allow: /", "",
+         "Sitemap: %s/sitemap.xml" % SITE_URL, ""]
+    (OUT / "robots.txt").write_text("\n".join(lines), encoding="utf-8")
 
 
 def build_llms(posts) -> None:
@@ -519,7 +569,9 @@ def build_sitemap(static_names: list, posts) -> None:
         urls.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (xml_escape(SITE_URL + "/blog/" + p["slug"]), lastmod))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "\n".join(urls) + "\n</urlset>\n")
-    (OUT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    (OUT / "sitemap-paginas.xml").write_text(xml, encoding="utf-8")
+    # /sitemap.xml é o índice dinâmico (api/sitemap.js); um arquivo com esse nome aqui o esconderia
+    (OUT / "sitemap.xml").unlink(missing_ok=True)
 
 
 def build() -> int:
@@ -572,7 +624,7 @@ def build() -> int:
             "og_type": "website",
             "og_image": SITE_URL + "/assets/img/og-image.jpg",
             "extra_head": "",
-            "jsonld": global_jsonld(),
+            "jsonld": global_jsonld(name, body, title if SITE not in title else ""),
             # o portão roda em todas as páginas: marca a sessão e só libera a abertura nas páginas de entrada
             "intro_gate": ('<script src="/assets/js/intro-gate.js" data-intro></script>' if intro
                            else '<script src="/assets/js/intro-gate.js"></script>'),

@@ -2,6 +2,8 @@
 
 > O Meu Amigo pra Vida (também escrito Meu Amigo Pra Vida ou Meu Amigo para Vida) é uma plataforma brasileira de conscientização, adoção e doação de cães e gatos. Conecta pessoas a animais anunciados por ONGs, protetores e doadores, e a empresas do setor pet, como pet shops, clínicas e hotéis. ONGs, protetores e empresas são verificados pela equipe, e os anúncios passam por moderação antes de ir ao ar.
 
+A equipe fica em Diadema (SP), na Grande São Paulo, e o site recebe anúncios de ONGs e protetores de todo o Brasil. Site oficial: {{site_url}}
+
 O site não é uma loja e não vende animais: a venda é proibida e anúncios de venda são removidos. Também não recebe nem repassa doações em dinheiro.
 
 **Como adotar.** É preciso ter 18 anos ou mais e conta de pessoa física. O pedido tem um questionário sobre moradia, rotina, motivação e custos, e segue as etapas de análise, entrevista, visita e decisão. O CPF é pedido só no envio do pedido, e o responsável pelo anúncio o vê a partir da entrevista, com registro de acesso.
@@ -25,6 +27,13 @@ O site não é uma loja e não vende animais: a venda é proibida e anúncios de
 - **Posso anunciar um animal que preciso doar?** Sim. O anúncio passa por moderação antes de ir ao ar, e você recebe os pedidos com o questionário de adoção responsável.
 
 Contato geral: ola@meuamigopravida.com.br. Instagram oficial: @meuamigopravida.
+
+## Guias (respostas diretas)
+
+- [Como adotar um cachorro ou gato]({{site_url}}/como-adotar): passo a passo, quem pode adotar, custos e primeiros dias.
+- [Como doar um animal com responsabilidade]({{site_url}}/como-doar-um-animal): anúncio gratuito, sinais de alerta e acompanhamento.
+- [Encontrei um animal na rua: o que fazer]({{site_url}}/encontrei-um-animal): segurança, procurar o tutor, saúde e lar temporário.
+- [Perguntas frequentes]({{site_url}}/perguntas-frequentes): respostas curtas sobre adoção, doação, ONGs, Pix e privacidade.
 
 ## Páginas principais
 

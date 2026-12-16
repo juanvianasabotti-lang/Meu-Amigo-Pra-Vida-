@@ -1582,3 +1582,16 @@ html:not(.no-js) .foto[data-photo]:not(.is-in) > :not(img) { opacity: 0; }
 .mail-preview-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; }
 .mail-preview iframe { display: block; width: 100%; height: 78vh; border: 0; background: #fff6ec; }
 .descadastro { max-width: 640px; margin: 40px auto; }
+.poster-copy h1.h1-poster-sm { font-size: clamp(1.9rem, 3.4vw, 2.9rem); max-width: 15ch; }
+
+/* ---- Guias e páginas-resposta (SEO) ---- */
+.guia-resposta { border-left: 6px solid var(--laranja); background: #fff; border-radius: 0 16px 16px 0; padding: 16px 20px; margin: 18px 0 10px; font-size: 1.08rem; line-height: 1.6; box-shadow: 4px 4px 0 var(--preto); }
+.guia-resposta p { margin: 0; }
+.tabela-guia { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: .98rem; }
+.tabela-guia th, .tabela-guia td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line, #ede3d6); vertical-align: top; }
+.tabela-guia th { background: var(--preto); color: #fff; font-weight: 800; }
+.tabela-guia tr:nth-child(even) td { background: #fff; }
+.guia-cta { background: var(--amarelo); border-radius: 20px; padding: 22px 24px; border: 3px solid var(--preto); box-shadow: 6px 6px 0 var(--preto); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.guia-cta p { margin: 0; font-size: 1.15rem; }
+@media (max-width: 600px) { .tabela-guia { font-size: .9rem; } .tabela-guia th, .tabela-guia td { padding: 8px; } }
+.ssr { padding: 24px 0 40px; } .ssr h1 { font-size: var(--fs-h1, 2.4rem); line-height: 1.05; margin: 12px 0 16px; } .ssr img { display: block; margin: 16px 0; } .ssr ul { padding-left: 1.2em; }
