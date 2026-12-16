@@ -2048,3 +2048,46 @@ body:has(.lacos) .site-footer { display: none; }
 @media (max-width: 520px) { .pv-picker-grupo { overflow-x: auto; } .pv-plan { min-width: 112px; } }
 :where(.previa) .icon { width: 1.2em; height: 1.2em; flex: none; }
 .pv-row > .pv-score { display: grid; flex: none; }
+
+/* ---------- Botão flutuante da Central Laços ---------- */
+.lfab { position: fixed; right: 20px; bottom: 20px; z-index: 300; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.lfab-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 22px 0 18px; border-radius: 999px; border: 2px solid var(--preto); background: var(--laranja); color: var(--branco); font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 4px 4px 0 var(--preto); transition: transform .25s var(--ease-bounce, ease), box-shadow .25s; }
+.lfab-btn:hover { transform: translateY(-3px) rotate(-2deg); box-shadow: 6px 6px 0 var(--preto); }
+.lfab-btn:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.lfab-btn .icon { width: 26px; height: 26px; }
+.lfab.aberto .lfab-btn { background: var(--preto); }
+.lfab-badge { position: absolute; top: -8px; right: -6px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--amarelo); color: var(--preto); border: 2px solid var(--preto); font-size: .8rem; font-weight: 900; display: grid; place-items: center; }
+.lfab.tem .lfab-badge { animation: lfab-pulso 2.4s ease-in-out infinite; }
+@keyframes lfab-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.lfab-panel { width: min(360px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 120px)); overflow: auto; padding: 16px; border-radius: 24px; background: var(--branco); border: 2px solid var(--preto); box-shadow: 6px 6px 0 var(--laranja); transform-origin: bottom right; animation: lfab-in .28s var(--ease-bounce, ease) both; }
+@keyframes lfab-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.lfab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.lfab-head div { display: flex; flex-direction: column; }
+.lfab-head strong { font-size: 1.15rem; font-weight: 900; }
+.lfab-head small { color: var(--laranja-texto); font-weight: 700; }
+.lfab-x { border: 0; background: var(--creme); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.lfab-x .icon { width: 16px; height: 16px; }
+.lfab-list { display: grid; gap: 6px; margin-bottom: 12px; }
+.lfab-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; text-decoration: none; color: inherit; background: var(--creme); }
+.lfab-item:hover { background: var(--creme-2); }
+.lfab-item.precisa { box-shadow: inset 4px 0 0 var(--laranja); }
+.lfab-av { width: 42px; height: 42px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--amarelo); font-weight: 900; font-size: .85rem; }
+.lfab-av img { width: 100%; height: 100%; object-fit: cover; }
+.lfab-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lfab-top { display: flex; justify-content: space-between; gap: 8px; }
+.lfab-top strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+.lfab-top small { color: var(--cinza); white-space: nowrap; font-size: .75rem; }
+.lfab-sub { font-size: .85rem; color: var(--cinza); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lfab-sub em { font-style: normal; font-weight: 800; color: var(--preto); }
+.lfab-n { flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--laranja); color: var(--branco); font-size: .75rem; font-weight: 900; display: grid; place-items: center; }
+.lfab-vazio { margin: 0; padding: 12px; border-radius: 16px; background: var(--creme); font-size: .9rem; color: var(--cinza); }
+.lfab-dica a { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 16px; background: var(--amarelo-claro); text-decoration: none; color: var(--preto); margin-bottom: 12px; font-size: .88rem; }
+.lfab-dica .icon { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.lfab-dica span { display: flex; flex-direction: column; }
+@media (max-width: 760px) {
+  .lfab { right: 14px; bottom: 14px; }
+  .lfab-btn { height: 56px; padding: 0 16px; }
+  .lfab-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lfab.tem .lfab-badge, .lfab-panel { animation: none; } .lfab-btn { transition: none; } }
+.lfab-list { grid-template-columns: minmax(0, 1fr); } .lfab-item { min-width: 0; } .lfab-panel { overflow-x: hidden; }

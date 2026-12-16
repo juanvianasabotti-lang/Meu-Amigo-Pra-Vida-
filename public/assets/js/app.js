@@ -2,7 +2,7 @@
 // Comportamentos compartilhados por todas as páginas
 // =============================================================================
 import sb from "./sb.js";
-import { $, $$, esc, icons, initials, toast } from "./ui.js";
+import { $, $$, esc, icons, initials, toast, timeAgo } from "./ui.js";
 
 // Retorno do login (Google ou link de e-mail) que caiu fora de /auth-callback:
 // quando o endereço de retorno não está na lista do Supabase, ele devolve para a
@@ -104,13 +104,14 @@ async function renderUserArea() {
   const slot = $("[data-user-area]");
   if (!slot) return;
   if (!sb.isConfigured() || !sb.auth.session) {
+    $(".lfab")?.remove();
     slot.innerHTML = `<a class="btn btn-ghost btn-sm btn-entrar" href="/entrar">Entrar</a>
       <a class="btn btn-laranja btn-sm" href="/cadastro">Cadastre-se</a>`;
     return;
   }
   const ctx = await getContext();
   const p = ctx.profile;
-  if (!p) { document.documentElement.classList.remove("logado"); slot.innerHTML = `<a class="btn btn-laranja btn-sm" href="/entrar">Entrar</a>`; return; }
+  if (!p) { $(".lfab")?.remove(); document.documentElement.classList.remove("logado"); slot.innerHTML = `<a class="btn btn-laranja btn-sm" href="/entrar">Entrar</a>`; return; }
   let unread = 0;
   try {
     const r = await sb.from("notifications").select("id", { count: true }).is("read_at", null).limit(1);
@@ -151,6 +152,68 @@ async function renderUserArea() {
     await sb.auth.signOut();
     location.href = "/";
   });
+  centralFab(ctx);
+}
+
+// ---------------------------------------------------------------------------
+// Botão flutuante da Central Laços: fica ao lado da tela em todas as páginas,
+// mostra quantas conversas precisam de você e abre um resumo das últimas.
+// ---------------------------------------------------------------------------
+const FAB_KIND = { adocao: "Adoção", atendimento: "Atendimento", parceria: "Parceria", convite: "Convite", necessidade: "Necessidade" };
+let fabTimer = null;
+function centralFab(ctx) {
+  if (location.pathname.replace(/\.html$/, "").startsWith("/central")) return;
+  $(".lfab")?.remove();
+  const p = ctx.profile;
+  const tipo = p.account_type === "pessoa" ? "pessoa" : (ctx.org && ["ong", "protetor_independente"].includes(ctx.org.kind)) ? "ong" : p.account_type === "empresa" ? "empresa" : "ong";
+  const dica = tipo === "pessoa"
+    ? `<a href="/central?e=lar">${icons.home}<span><strong>Adoção ao contrário</strong>Crie seu perfil de lar e deixe as ONGs encontrarem você.</span></a>`
+    : tipo === "empresa"
+      ? `<a href="/central?e=mural">${icons.gift}<span><strong>Mural de necessidades</strong>Veja o que as ONGs perto de você precisam.</span></a>`
+      : `<a href="/central?e=lares">${icons.home}<span><strong>Lares disponíveis</strong>Encontre adotantes que combinam com seus animais.</span></a>`;
+  const wrap = document.createElement("div");
+  wrap.className = "lfab";
+  wrap.innerHTML = `
+    <div class="lfab-panel" id="lfab-panel" role="dialog" aria-label="Central Laços" hidden>
+      <div class="lfab-head"><div><strong>Central Laços</strong><small data-fab-status>Carregando...</small></div>
+        <button class="lfab-x" type="button" aria-label="Fechar">${icons.close}</button></div>
+      <div class="lfab-list" data-fab-list></div>
+      <div class="lfab-dica">${dica}</div>
+      <a class="btn btn-laranja btn-block" href="/central">Abrir a central ${icons.arrow}</a>
+    </div>
+    <button class="lfab-btn" type="button" aria-expanded="false" aria-controls="lfab-panel">
+      ${icons.chat}<span class="lfab-label">Central</span><span class="lfab-badge" data-fab-badge hidden></span>
+    </button>`;
+  document.body.appendChild(wrap);
+  const btn = $(".lfab-btn", wrap), panel = $(".lfab-panel", wrap);
+  const abrir = (sim) => { panel.hidden = !sim; btn.setAttribute("aria-expanded", String(sim)); wrap.classList.toggle("aberto", sim); if (sim) carregar(); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); abrir(panel.hidden); });
+  $(".lfab-x", wrap).addEventListener("click", () => abrir(false));
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) abrir(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { abrir(false); btn.focus(); } });
+
+  async function carregar() {
+    let s;
+    try { s = await sb.rpc("central_summary"); } catch { $("[data-fab-status]", wrap).textContent = "Não foi possível carregar agora."; return; }
+    if (!s) return;
+    const n = Number(s.needs_me || 0), u = Number(s.unread || 0);
+    const badge = $("[data-fab-badge]", wrap);
+    const num = n || u;
+    badge.hidden = !num; badge.textContent = num > 9 ? "9+" : String(num);
+    btn.setAttribute("aria-label", num ? `Central Laços: ${num} ${n ? (n === 1 ? "conversa precisa" : "conversas precisam") + " de você" : "mensagens novas"}` : "Central Laços");
+    wrap.classList.toggle("tem", Boolean(n));
+    $("[data-fab-status]", wrap).textContent = n ? `${n} ${n === 1 ? "conversa precisa" : "conversas precisam"} de você` : u ? `${u} ${u === 1 ? "mensagem nova" : "mensagens novas"}` : s.total ? "Tudo respondido por aqui" : "Nenhuma conversa ainda";
+    const rec = s.recent || [];
+    $("[data-fab-list]", wrap).innerHTML = rec.length ? rec.map((r) => `<a class="lfab-item${r.needs_me ? " precisa" : ""}" href="/central?c=${encodeURIComponent(r.key)}">
+        <span class="lfab-av">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : esc(initials(r.title || "?"))}</span>
+        <span class="lfab-txt"><span class="lfab-top"><strong>${esc(r.title || "Conversa")}</strong><small>${r.last_at ? esc(timeAgo(r.last_at)) : ""}</small></span>
+          <span class="lfab-sub"><em>${esc(FAB_KIND[r.kind] || "Conversa")}</em> ${esc(r.last_body || r.subtitle || "")}</span></span>
+        ${r.unread ? `<span class="lfab-n">${r.unread > 9 ? "9+" : r.unread}</span>` : ""}</a>`).join("")
+      : `<p class="lfab-vazio">Aqui aparecem suas conversas com ONGs, adotantes, empresas e a nossa equipe.</p>`;
+  }
+  carregar();
+  clearInterval(fabTimer);
+  fabTimer = setInterval(() => { if (!document.hidden) carregar(); }, 60000);
 }
 
 // ---------------------------------------------------------------------------
