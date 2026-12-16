@@ -2091,3 +2091,9 @@ body:has(.lacos) .site-footer { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lfab.tem .lfab-badge, .lfab-panel { animation: none; } .lfab-btn { transition: none; } }
 .lfab-list { grid-template-columns: minmax(0, 1fr); } .lfab-item { min-width: 0; } .lfab-panel { overflow-x: hidden; }
+/* Botão da Central no topo, ao lado da conta */
+.btn-central { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--laranja); color: var(--branco); border: 2px solid var(--preto); font-weight: 800; font-size: .92rem; text-decoration: none; box-shadow: 2px 2px 0 var(--preto); transition: transform .2s var(--ease-bounce, ease); }
+.btn-central:hover { transform: translateY(-2px) rotate(-2deg); }
+.btn-central .icon { width: 20px; height: 20px; }
+.btn-central-n { position: absolute; top: -7px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--amarelo); color: var(--preto); border: 2px solid var(--preto); font-size: .72rem; font-weight: 900; display: grid; place-items: center; }
+@media (max-width: 760px) { .btn-central { width: 44px; padding: 0; justify-content: center; } .btn-central-txt { display: none; } }

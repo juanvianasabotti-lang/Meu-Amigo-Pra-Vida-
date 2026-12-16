@@ -120,6 +120,7 @@ async function renderUserArea() {
   const avatar = p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="" referrerpolicy="no-referrer">` : esc(initials(p.full_name || p.email));
   const managesAnimals = p.account_type !== "empresa";
   slot.innerHTML = `
+    <a class="btn-central" href="/central" aria-label="Central Laços">${icons.chat}<span class="btn-central-txt">Central</span><span class="btn-central-n" data-central-n hidden></span></a>
     <div class="user-menu">
       <button class="user-btn" type="button" aria-haspopup="true" aria-expanded="false">
         <span class="avatar">${avatar}</span><span class="name-short">${esc(p.display_name || "Minha conta")}</span>
@@ -200,6 +201,8 @@ function centralFab(ctx) {
     const badge = $("[data-fab-badge]", wrap);
     const num = n || u;
     badge.hidden = !num; badge.textContent = num > 9 ? "9+" : String(num);
+    const topo = $("[data-central-n]");
+    if (topo) { topo.hidden = !num; topo.textContent = num > 9 ? "9+" : String(num); }
     btn.setAttribute("aria-label", num ? `Central Laços: ${num} ${n ? (n === 1 ? "conversa precisa" : "conversas precisam") + " de você" : "mensagens novas"}` : "Central Laços");
     wrap.classList.toggle("tem", Boolean(n));
     $("[data-fab-status]", wrap).textContent = n ? `${n} ${n === 1 ? "conversa precisa" : "conversas precisam"} de você` : u ? `${u} ${u === 1 ? "mensagem nova" : "mensagens novas"}` : s.total ? "Tudo respondido por aqui" : "Nenhuma conversa ainda";
