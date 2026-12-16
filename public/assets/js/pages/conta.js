@@ -308,6 +308,17 @@ async function renderPrivacidade() {
         ${k === "marketing" ? `<button class="btn btn-sm ${c[k]?.granted ? "btn-branco" : "btn-amarelo"}" type="button" data-mkt="${c[k]?.granted ? "0" : "1"}">${c[k]?.granted ? "Revogar" : "Autorizar"}</button>` : ""}</li>`).join("")}</ul>
       <p class="small muted mt-2">Para revogar a aceitação dos Termos/Política, é preciso excluir a conta, pois sem eles não é possível usar a plataforma.</p>
     </div>
+    <div class="card card-pad" data-digest-card><h2 class="h3">Resumo semanal por e-mail</h2>
+      <p class="muted">Toda quinta, os cães e gatos que chegaram e os que encontraram um lar. Só com a autorização de novidades por e-mail ativa.</p>
+      <form class="form" data-digest novalidate>
+        <label class="check"><input type="checkbox" name="digest"> Quero receber o resumo semanal</label>
+        <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="label">Animais que me interessam</legend>
+          <label class="check"><input type="checkbox" name="cao"> Cães</label>
+          <label class="check"><input type="checkbox" name="gato"> Gatos</label></fieldset>
+        <div class="field"><label for="dg-uf">Priorizar animais do estado</label><select class="select" id="dg-uf" name="state"><option value="">Todo o Brasil</option></select></div>
+        <button class="btn btn-sm btn-azul" type="submit">Salvar preferências</button>
+      </form>
+    </div>
     <div class="card card-pad"><h2 class="h3">Baixar meus dados</h2><p class="muted">Gera um arquivo com todas as informações que guardamos sobre você (portabilidade).</p>
       <button class="btn btn-azul" type="button" data-export>${icons.download} Baixar meus dados (JSON)</button></div>
   </div>
@@ -332,6 +343,7 @@ async function renderPrivacidade() {
       toast("Preferência registrada.", "ok"); renderPrivacidade();
     } catch (er) { toast(er.message, "bad"); }
   });
+  bindDigestPrefs(c.marketing?.granted);
   $("[data-export]", view).addEventListener("click", async (e) => {
     await withLoading(e.currentTarget, async () => {
       try {
@@ -388,3 +400,28 @@ async function renderPrivacidade() {
   refreshUnread();
   route();
 })();
+
+// Preferências do resumo semanal de animais (tabela email_prefs)
+async function bindDigestPrefs(mktGranted) {
+  const form = $("[data-digest]", view);
+  if (!form) return;
+  form.state.innerHTML += ufOptions().replace(/<option value="">[^<]*<\/option>/, "");
+  let pref = null;
+  try { ({ data: pref } = await sb.from("email_prefs").select("digest,species,state").eq("user_id", ctx.profile.id).maybeSingle()); } catch { /* sem preferências ainda */ }
+  const sp = pref?.species || ["cao", "gato"];
+  form.digest.checked = pref ? pref.digest : true;
+  form.cao.checked = sp.includes("cao"); form.gato.checked = sp.includes("gato");
+  form.state.value = pref?.state || ctx.profile.state || "";
+  if (!mktGranted) form.insertAdjacentHTML("afterbegin", `<p class="notice info small">Para receber, autorize "Novidades e campanhas por e-mail" ao lado.</p>`);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const species = ["cao", "gato"].filter((k) => form[k].checked);
+    if (!species.length) { toast("Escolha cães, gatos ou os dois.", "bad"); return; }
+    await withLoading($('button[type="submit"]', form), async () => {
+      try {
+        await sb.from("email_prefs").upsert({ user_id: ctx.profile.id, digest: form.digest.checked, species, state: form.state.value || null, updated_at: new Date().toISOString() }, { onConflict: "user_id", returning: false });
+        toast("Preferências salvas.", "ok");
+      } catch (er) { toast(er.message, "bad"); }
+    });
+  });
+}

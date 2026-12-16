@@ -7,6 +7,7 @@ import sb from "../sb.js";
 import { $, $$, esc, L } from "../ui.js";
 import { emptyState, errorState } from "../components.js";
 import { blogAdmin } from "./equipe-blog.js";
+import { metasPanel } from "./equipe-metas.js";
 
 const root = $("[data-team]");
 const body = $("[data-team-body]");
@@ -61,6 +62,11 @@ async function start() {
   $("[data-team-refresh]").addEventListener("click", load);
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => last && render(last), 200); });
+  const metas = document.createElement("section");
+  metas.className = "team-blog-section";
+  metas.id = "metas";
+  root.appendChild(metas);
+  sb.rpc("team_month_stats").then((month) => metasPanel(metas, { admin: isAdmin(ctx), month })).catch(() => metasPanel(metas, { admin: isAdmin(ctx), month: {} }));
   if (isAdmin(ctx)) {
     const sec = document.createElement("section");
     sec.className = "team-blog-section";

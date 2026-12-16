@@ -601,10 +601,16 @@ function trackVisit() {
   if (/^\/(admin|equipe|painel|minha-conta|auth|nova-senha)/.test(path)) return;
   path = path.replace(/^\/(adote|blog|eventos|organizacao|adotar)\/.+$/, "/$1/*").toLowerCase();
   if (!/^\/[a-z0-9/*_-]{0,79}$/.test(path)) return;
-  let fresh = false;
-  try { fresh = !sessionStorage.getItem("mapv.v"); sessionStorage.setItem("mapv.v", "1"); } catch { /* ignore */ }
+  // Conta só quantas páginas a sessão viu (nada identifica a pessoa): a 2ª página marca
+  // a sessão como "ficou", e o resto entra no relatório como "saiu na primeira página".
+  let fresh = false, engaged = false;
+  try {
+    const n = Number(sessionStorage.getItem("mapv.v") || 0) + 1;
+    fresh = n === 1; engaged = n === 2;
+    sessionStorage.setItem("mapv.v", String(n));
+  } catch { /* ignore */ }
   const mobile = window.matchMedia("(max-width: 760px)").matches;
-  sb.rpc("track_visit", { p_path: path, p_new_session: fresh, p_mobile: mobile }).catch(() => {});
+  sb.rpc("track_visit", { p_path: path, p_new_session: fresh, p_mobile: mobile, p_engaged: engaged }).catch(() => {});
 }
 
 document.addEventListener("click", (e) => {

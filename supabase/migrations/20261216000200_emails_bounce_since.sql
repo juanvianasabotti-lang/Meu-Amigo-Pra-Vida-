@@ -1,0 +1,2 @@
+-- Contagem de "saiu na primeira página" só a partir de 16/12/2026, quando a medição começou.
+-- (Mesmo conteúdo aplicado no banco pela migração emails_bounce_since; ver emails_period_stats.)

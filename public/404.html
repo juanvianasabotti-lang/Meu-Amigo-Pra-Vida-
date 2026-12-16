@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/poppins-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=20cb6ae17e">
+  <link rel="stylesheet" href="/assets/css/main.css?v=29705daf84">
   <script type="module" src="/assets/js/app.js"></script>
 </head>
 <body class="">
@@ -47,9 +47,11 @@
       <a href="/blog">Conscientização</a>
       <a href="/sobre">Sobre</a>
       <a class="mobile-only" href="/entrar">Entrar</a>
+      <a class="mobile-only" href="/minha-conta" data-so-logado>Minha conta</a>
       <div class="nav-foot mobile-only">
         <a class="btn btn-amarelo btn-block" href="/adote">Quero adotar <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost btn-block" href="/cadastro">Criar minha conta</a>
+        <a class="btn btn-ghost btn-block" href="/painel" data-so-logado>Meu painel</a>
         <img src="/assets/img/animais/golden.webp" alt="" width="520" height="520" loading="lazy">
       </div>
     </nav>
@@ -81,12 +83,14 @@
     <div class="footer-cta">
       <div>
         <p class="eyebrow" style="--eyebrow-c:var(--amarelo)">Faça parte</p>
-        <h2>Adote, anuncie um animal ou cadastre sua ONG</h2>
+        <h2><span data-so-visitante>Adote, anuncie um animal ou cadastre sua ONG</span><span data-so-logado>Adote ou anuncie um animal</span></h2>
       </div>
       <div class="footer-cta-actions">
         <a class="btn btn-amarelo" href="/adote">Quero adotar <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/cadastro?tipo=ong">Cadastrar ONG</a>
         <a class="btn btn-ghost" href="/cadastro?tipo=empresa">Ser empresa parceira</a>
+        <a class="btn btn-ghost" href="/painel" data-so-logado>Meu painel</a>
+        <a class="btn btn-ghost" href="/minha-conta" data-so-logado>Minha conta</a>
       </div>
     </div>
 
@@ -107,6 +111,7 @@
           <li><a href="/adote?especie=gato">Gatos</a></li>
           <li><a href="/#como-funciona">Como funciona</a></li>
           <li><a href="/blog/10-perguntas-antes-de-adotar">Antes de adotar</a></li>
+          <li><a href="/termo-adocao">Termo de adoção</a></li>
         </ul>
       </nav>
       <nav aria-label="Doe e ajude">
