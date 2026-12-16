@@ -3,7 +3,7 @@ import { observeReveal, photos } from "../app.js";
 import sb from "../sb.js";
 import {
   $, $$, esc, noindex, icons, L, ufOptions, slugFromPath, markdown, fmtDateLong, fmtDateTime, toast, withLoading,
-  setFieldError, clearErrors, focusFirstError, isValidEmail, masks, qs, modal,
+  setFieldError, clearErrors, focusFirstError, isValidEmail, masks, qs, modal, bindMasks,
 } from "../ui.js";
 import {
   orgCard, bindCopy, pixBox, orgLogo, eventCard, postCard, petCard, bindFavorites, ANIMAL_CARD_COLS,
@@ -409,8 +409,71 @@ function contactPage() {
   });
 }
 
+// Planos: alternância ONG/empresa, vagas de fundador e lista de interesse
+const PLAN_OPTIONS = {
+  ong: [["ainda_nao_sei", "Ainda não sei"], ["cuidar", "Cuidar · R$ 29 por mês"], ["instituicao", "Instituição · R$ 79 por mês"]],
+  empresa: [["ainda_nao_sei", "Ainda não sei"], ["destaque", "Parceiro Destaque · R$ 49 por mês"], ["impacto", "Parceiro Impacto · R$ 149 por mês"],
+    ["padrinho", "Padrinho · R$ 29 por mês"], ["padrinho_plus", "Padrinho Plus · R$ 79 por mês"], ["cota_bairro", "Cota Bairro · R$ 249 por mês"]],
+};
+async function planosPage() {
+  const box = $("[data-planos]");
+  const showAud = (aud) => { box.dataset.show = aud; };
+  box.classList.add("js-aud"); showAud(qs("para") === "empresa" ? "empresa" : "ong");
+  if (box.dataset.show === "empresa") $("#aud-empresa").checked = true;
+  $$('input[name="aud"]', box).forEach((r) => r.addEventListener("change", () => showAud(r.value)));
+
+  const form = $("[data-fundadores]");
+  const fillPlans = (aud, pick) => {
+    form.plan.innerHTML = PLAN_OPTIONS[aud].map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
+    if (pick && PLAN_OPTIONS[aud].some(([v]) => v === pick)) form.plan.value = pick;
+    $("[data-org-label]", form).innerHTML = `${aud === "ong" ? "Nome da ONG ou do protetor" : "Nome da empresa"} <span class="req">*</span>`;
+  };
+  const startAud = qs("para") === "empresa" ? "empresa" : "ong";
+  form.audience.value = startAud; fillPlans(startAud, qs("plano"));
+  $$('input[name="audience"]', form).forEach((r) => r.addEventListener("change", () => fillPlans(r.value)));
+  $$("[data-quero]").forEach((a) => a.addEventListener("click", () => { form.audience.value = a.dataset.aud; fillPlans(a.dataset.aud, a.dataset.quero); }));
+  $("[data-uf]", form).innerHTML = ufOptions();
+  bindMasks(form);
+
+  const spotsText = (s) => `Restam ${s.ong} ${s.ong === 1 ? "vaga" : "vagas"} de fundador para ONGs e ${s.empresa} para empresas.`;
+  try {
+    const s = await sb.rpc("plan_founder_spots");
+    if (s) { $("[data-spots]").textContent = spotsText(s); $("[data-spots-big]").textContent = spotsText(s); }
+  } catch { /* sem contagem, a página segue */ }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); clearErrors(form);
+    if (form.website.value) return;
+    let ok = true;
+    if (form.org_name.value.trim().length < 2) { ok = false; setFieldError(form.org_name, "Informe o nome."); }
+    if (form.contact_name.value.trim().length < 2) { ok = false; setFieldError(form.contact_name, "Informe seu nome."); }
+    if (!isValidEmail(form.email.value.trim())) { ok = false; setFieldError(form.email, "Informe um e-mail válido."); }
+    if (!form.consent.checked) { ok = false; setFieldError(form.consent, "É preciso autorizar para avisarmos você."); }
+    if (!ok) { focusFirstError(form); return; }
+    await withLoading($('button[type="submit"]', form), async () => {
+      try {
+        const r = await sb.rpc("plan_interest_join", {
+          p_audience: form.audience.value, p_plan: form.plan.value, p_org_name: form.org_name.value.trim(),
+          p_contact_name: form.contact_name.value.trim(), p_email: form.email.value.trim().toLowerCase(),
+          p_phone: form.phone.value.trim() || null, p_city: form.city.value.trim() || null, p_state: form.state.value || null,
+          p_note: form.note.value.trim() || null,
+        });
+        const msg = r?.already
+          ? `Este e-mail já está na lista${r.founder ? " como fundador" : ""}. Avisaremos antes de a cobrança abrir.`
+          : r?.founder
+            ? `Pronto! Você é o fundador número ${r.position}: primeiro mês grátis e preço congelado por 24 meses. Avisaremos por e-mail antes de a cobrança abrir.`
+            : "Pronto! Você está na lista e será avisado por e-mail antes de a cobrança abrir. As vagas de fundador já acabaram, mas a lista continua valendo.";
+        form.innerHTML = `<div class="notice ok">${icons.check}<p>${esc(msg)}</p></div>`;
+      } catch (er) { toast(er.message, "bad"); }
+    });
+  });
+  done();
+}
+
 // ---------------------------------------------------------------------------
 switch (page) {
+  case "planos": planosPage(); break;
+  case "garantias": done(); break;
   case "doar": listOrgs($('[data-list="ongs-pix"]'), { ong: true, pixOnly: true }); break;
   case "ongs": setupOrgList(true); break;
   case "parceiros": setupOrgList(false); partnerHighlights(); break;

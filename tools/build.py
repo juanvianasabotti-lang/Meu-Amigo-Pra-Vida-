@@ -43,7 +43,7 @@ DESCRIPTION = ("Plataforma de adoção e doação de cães e gatos que conecta p
 # Páginas públicas: recebem link canônico e entram no sitemap
 PUBLIC_PAGES = {"index", "adote", "doar", "ongs", "parceiros", "eventos", "blog", "sobre", "contato",
                 "privacidade", "termos", "termo-adocao", "como-adotar", "como-doar-um-animal",
-                "perguntas-frequentes", "encontrei-um-animal"}
+                "perguntas-frequentes", "encontrei-um-animal", "planos", "garantias"}
 # Páginas que recebem a ficha completa da organização (as demais levam só a referência)
 ENTITY_PAGES = {"index", "sobre"}
 # Páginas de entrada que tocam a abertura animada do logo (uma vez por sessão; veja intro-gate.js).

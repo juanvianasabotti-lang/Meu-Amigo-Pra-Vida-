@@ -104,6 +104,7 @@ async function renderOrganizacao() {
     ${org?.status === "aprovada" ? `<a class="btn btn-sm btn-ghost" href="/organizacao/${esc(org.slug)}">Ver página pública</a>` : ""}</div>
   ${orgStatusBanner(org)}
   ${org?.status === "aprovada" ? `<a class="lacos-cta mb-3" href="/central">${icons.chat}<span><strong>Central Laços</strong>${isOng ? "Conversas com adotantes, parcerias, pedidos de ajuda a empresas e o extrato do mês da sua ONG." : "Mural de necessidades das ONGs perto de você, conversas e o extrato do impacto da sua empresa."}</span>${icons.arrow}</a>` : ""}
+  ${org?.status === "aprovada" ? `<div class="plano-atual mb-3"><div><small>Seu plano</small><strong>${isOng ? "Abrigo" : "Parceiro"} · grátis para sempre</strong><span>${isOng ? "Planos opcionais com ficha de saúde, triagem, equipe e doações sem taxa estão chegando." : "Planos opcionais com cupons para adotantes do bairro e patrocínio de ONGs estão chegando."} Fundadores ganham o primeiro mês grátis e preço congelado por 24 meses.</span></div><a class="btn btn-sm btn-branco" href="/planos?para=${isOng ? "ong" : "empresa"}#fundadores">Conhecer os planos</a></div>` : ""}
   ${org?.status === "aprovada" ? `<div class="notice info mb-3">${icons.shield}<p>Por segurança, alterar <strong>nome, tipo, chave Pix, logo, site ou WhatsApp</strong> envia a organização para uma nova verificação rápida pela nossa equipe.</p></div>` : ""}
   <form class="form" novalidate data-org-form>
     <div class="card card-pad form">

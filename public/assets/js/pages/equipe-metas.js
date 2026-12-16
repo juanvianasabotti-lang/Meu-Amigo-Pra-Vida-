@@ -15,6 +15,33 @@ const MAILS = [
   { tipo: "metas-fechamento", nome: "Fechamento das metas do mês", quando: "Dia 1 de cada mês; se a meta de adoções for batida, a comunidade recebe uma comemoração" },
 ];
 const FN = `${CONFIG.SUPABASE_URL}/functions/v1/emails`;
+const PLAN_LABEL = { cuidar: "Cuidar", instituicao: "Instituição", destaque: "Destaque", impacto: "Impacto", padrinho: "Padrinho", padrinho_plus: "Padrinho Plus", cota_bairro: "Cota Bairro", ainda_nao_sei: "Ainda não sabe" };
+const PLAN_PRICE = { cuidar: 29, instituicao: 79, destaque: 49, impacto: 149, padrinho: 29, padrinho_plus: 79, cota_bairro: 249, ainda_nao_sei: 0 };
+const INTEREST_STATUS = { novo: "Novo", contatado: "Contatado", convertido: "Assinou", desistiu: "Desistiu" };
+const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+// Lista de fundadores dos planos: procura real antes da cobrança
+async function fundadoresCard(el) {
+  let rows = [];
+  try { const r = await sb.from("plan_interest").select("id,created_at,audience,plan,org_name,contact_name,email,phone,city,state,note,founder,status").order("created_at", { ascending: false }).limit(300); rows = r.data || []; }
+  catch { el.innerHTML = ""; return; }
+  const ativos = rows.filter((r) => r.status !== "desistiu");
+  const potencial = ativos.reduce((s, r) => s + (PLAN_PRICE[r.plan] || 0), 0);
+  const ong = ativos.filter((r) => r.audience === "ong").length, emp = ativos.length - ong;
+  el.innerHTML = `<div class="team-card"><div class="team-card-head"><h2>Lista de fundadores dos planos</h2><a class="btn btn-sm btn-branco" href="/planos" target="_blank">Ver página</a></div>
+    <p class="muted small">${ativos.length} ${ativos.length === 1 ? "interessado" : "interessados"} (${ong} ONGs, ${emp} empresas). Se todos assinarem o plano que marcaram: <strong>${brl(potencial)} por mês</strong>, antes de taxas e impostos.</p>
+    ${rows.length ? `<div class="table-scroll"><table class="tabela-guia"><thead><tr><th>Quando</th><th>Quem</th><th>Plano</th><th>Contato</th><th>Situação</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td>${new Date(r.created_at).toLocaleDateString("pt-BR")}</td>
+        <td><strong>${esc(r.org_name)}</strong>${r.founder ? ' <span class="chip chip-amarelo">Fundador</span>' : ""}<br><small>${r.audience === "ong" ? "ONG" : "Empresa"}${r.city ? ` · ${esc(r.city)}${r.state ? `-${esc(r.state)}` : ""}` : ""}</small>${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ""}</td>
+        <td>${esc(PLAN_LABEL[r.plan] || r.plan)}</td>
+        <td>${esc(r.contact_name)}<br><a class="link small" href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? `<br><a class="link small" href="https://wa.me/55${esc(r.phone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}</td>
+        <td><select class="select" data-interest="${esc(r.id)}" aria-label="Situação de ${esc(r.org_name)}">${Object.entries(INTEREST_STATUS).map(([v, l]) => `<option value="${v}" ${v === r.status ? "selected" : ""}>${l}</option>`).join("")}</select></td></tr>`).join("")}
+    </tbody></table></div>` : '<p class="muted">Ninguém entrou na lista ainda. Divulgue a página <a class="link" href="/planos">/planos</a> para ONGs e petshops parceiros.</p>'}</div>`;
+  $$("[data-interest]", el).forEach((s) => s.addEventListener("change", async () => {
+    try { await sb.from("plan_interest").update({ status: s.value }, { returning: false }).eq("id", s.dataset.interest); toast("Situação atualizada.", "ok"); fundadoresCard(el); }
+    catch (er) { toast(er.message, "bad"); }
+  }));
+}
 
 async function callFn(acao, tipo) {
   const token = await sb.auth.getAccessToken();
@@ -52,9 +79,11 @@ export async function metasPanel(el, { admin, month }) {
       <span class="actions"><button class="btn btn-sm btn-branco" type="button" data-prev="${m.tipo}">Ver prévia</button><button class="btn btn-sm btn-ghost" type="button" data-test="${m.tipo}">Enviar teste</button></span></li>`).join("")}</ul>
     <div class="mail-preview hidden" data-preview><div class="mail-preview-head"><strong data-prev-subject></strong><button class="btn btn-sm btn-branco" type="button" data-prev-close>Fechar</button></div>
       <iframe title="Prévia do e-mail" sandbox="" data-prev-frame></iframe></div>
-  </div>` : ""}`;
+  </div>
+  <div class="mt-3" data-fundadores-card></div>` : ""}`;
 
   if (!admin) return;
+  fundadoresCard($("[data-fundadores-card]", el));
   $("[data-goals]", el)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
