@@ -131,7 +131,7 @@ async function renderUserArea() {
         ${p.account_type === "pessoa" ? `<a role="menuitem" href="/minha-conta#pedidos">${icons.heart} Meus pedidos de adoção</a>` : ""}
         <a role="menuitem" href="/painel">${icons.home} ${p.account_type === "pessoa" ? "Meus anúncios" : "Painel da organização"}</a>
         ${managesAnimals ? `<a role="menuitem" href="/painel#novo-animal">${icons.plus} Anunciar um animal</a>` : ""}
-        ${isTeam(ctx) ? `<hr><a role="menuitem" href="/equipe">${icons.shield} Painel da equipe</a>` : ""}
+        ${isTeam(ctx) ? `<hr><a role="menuitem" href="/equipe">${icons.shield} Painel da equipe</a><a role="menuitem" href="/painel-previa">${icons.eye} Prévia dos painéis</a>` : ""}
         ${isStaff(ctx) ? `<a role="menuitem" href="/admin">${icons.shield} Moderação</a>` : ""}
         <hr><button role="menuitem" type="button" data-logout>${icons.logout} Sair</button>
       </div>

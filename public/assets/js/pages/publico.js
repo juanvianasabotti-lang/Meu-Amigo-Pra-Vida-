@@ -415,12 +415,81 @@ const PLAN_OPTIONS = {
   empresa: [["ainda_nao_sei", "Ainda não sei"], ["destaque", "Parceiro Destaque · R$ 49 por mês"], ["impacto", "Parceiro Impacto · R$ 149 por mês"],
     ["padrinho", "Padrinho · R$ 29 por mês"], ["padrinho_plus", "Padrinho Plus · R$ 79 por mês"], ["cota_bairro", "Cota Bairro · R$ 249 por mês"]],
 };
+const brl = (n, cents = false) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Anima um número de preço (parte inteira grande + centavos pequenos)
+function tweenPrice(card, to) {
+  const num = $(".pcard-num", card), cent = $("[data-cent]", card);
+  const from = Number(card.dataset.atual || 0);
+  card.dataset.atual = to;
+  const draw = (v) => {
+    const r = Math.round(v * 100) / 100;
+    if (Number.isInteger(to)) { num.textContent = Math.round(r); cent.textContent = ""; return; }
+    num.textContent = Math.floor(r);
+    cent.textContent = `,${String(Math.round((r - Math.floor(r)) * 100)).padStart(2, "0")}`;
+  };
+  if (calmo || from === to) { draw(to); return; }
+  const t0 = performance.now(), dur = 650;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    draw(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step); else draw(to);
+  };
+  requestAnimationFrame(step);
+}
+const parsePreco = (v) => Number(String(v).replace(",", "."));
+
+function planosCalculadoras() {
+  const val = (id) => Number($(id)?.value || 0);
+  const out = (k, t) => { const el = $(`[data-out="${k}"]`); if (el) el.textContent = t; };
+  const ong = () => {
+    const animais = val("#calc-animais"); out("animais", animais);
+    out("porAnimal", brl(29 / animais, true));
+    const total = val("#calc-doacoes"), ticket = val("#calc-ticket"), n = Math.max(1, Math.round(total / ticket));
+    out("total", brl(total)); out("ticket", brl(ticket));
+    const vaq = total * 0.064 + 0.5 * n, nosso = 79 + 1.99 * n, saldo = vaq - nosso;
+    out("vaquinha", brl(vaq)); out("nosso", brl(nosso));
+    const wrap = $('[data-out-wrap="saldo"]');
+    wrap.classList.toggle("negativo", saldo < 0);
+    out("saldo", saldo >= 0 ? brl(saldo) : brl(-saldo));
+    out("saldoTxt", saldo >= 0 ? `a mais por mês na conta da ONG (${n} doações)` : `a menos com doações tão pequenas: aqui o ganho está na doação mensal automática, nos recibos e na prestação de contas`);
+  };
+  const emp = () => {
+    const c = val("#calc-clientes"), g = val("#calc-gasto"), ret = c * g;
+    out("clientes", c); out("gasto", brl(g)); out("retorno", brl(ret));
+    out("retornoTxt", `por mês · ${(ret / 49).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} vezes o valor do plano`);
+  };
+  ["#calc-animais", "#calc-doacoes", "#calc-ticket"].forEach((id) => $(id)?.addEventListener("input", ong));
+  ["#calc-clientes", "#calc-gasto"].forEach((id) => $(id)?.addEventListener("input", emp));
+  ong(); emp();
+}
+
 async function planosPage() {
   const box = $("[data-planos]");
-  const showAud = (aud) => { box.dataset.show = aud; };
+  const calc = $(".conta-zona");
+  let ciclo = "m";
+  const precos = () => $$(".pcard", box).forEach((card) => {
+    const alvo = parsePreco($(".pcard-num", card).dataset[ciclo]);
+    if (card.closest(".plano-grupo").dataset.aud !== box.dataset.show) card.dataset.atual = alvo;
+    tweenPrice(card, alvo);
+    const nota = $(".pcard-nota", card); nota.textContent = nota.dataset[ciclo === "m" ? "notaM" : "notaA"];
+    const prot = $("[data-prot]", card); if (prot) prot.textContent = ciclo === "m" ? "R$ 19/mês" : "R$ 15,83/mês no anual (R$ 190)";
+  });
+  const showAud = (aud) => {
+    box.dataset.show = aud; if (calc) calc.dataset.show = aud;
+    $$(`.plano-grupo[data-aud="${aud}"] .pcard`, box).forEach((c) => { c.dataset.atual = 0; tweenPrice(c, parsePreco($(".pcard-num", c).dataset[ciclo])); });
+  };
   box.classList.add("js-aud"); showAud(qs("para") === "empresa" ? "empresa" : "ong");
   if (box.dataset.show === "empresa") $("#aud-empresa").checked = true;
   $$('input[name="aud"]', box).forEach((r) => r.addEventListener("change", () => showAud(r.value)));
+  $$('input[name="ciclo"]', box).forEach((r) => r.addEventListener("change", () => { ciclo = r.value; precos(); }));
+  // Os números sobem do zero quando a área de preços aparece na tela
+  if ("IntersectionObserver" in window && !calmo) {
+    $$(".pcard", box).forEach((c) => { c.dataset.atual = 0; $(".pcard-num", c).textContent = "0"; $("[data-cent]", c).textContent = ""; });
+    const io = new IntersectionObserver((ents) => { if (ents.some((e) => e.isIntersecting)) { showAud(box.dataset.show); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(box);
+  }
+  planosCalculadoras();
 
   const form = $("[data-fundadores]");
   const fillPlans = (aud, pick) => {

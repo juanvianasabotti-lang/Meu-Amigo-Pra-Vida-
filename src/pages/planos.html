@@ -11,131 +11,260 @@
   </div>
 </section>
 
-<section class="container section planos" data-planos aria-labelledby="planos-titulo">
-  <div class="notice info mb-3"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><p><strong>A cobrança ainda não começou.</strong> Quem entrar na lista de fundadores agora é avisado antes de tudo. As 30 primeiras ONGs e as 30 primeiras empresas ganham o primeiro mês grátis e preço congelado por 24 meses. <span data-spots></span></p></div>
+<section class="planos-zona" data-planos aria-labelledby="planos-titulo">
+  <div class="container">
+    <p class="planos-faixa"><strong>A cobrança ainda não começou.</strong> As 30 primeiras ONGs e as 30 primeiras empresas da lista de fundadores ganham o 1º mês grátis e preço congelado por 24 meses. <span data-spots></span></p>
+    <div class="planos-head">
+      <div>
+        <p class="eyebrow" style="--eyebrow-c:var(--laranja)">Preços</p>
+        <h2 class="planos-titulo" id="planos-titulo">Escolha o seu <span class="planos-risco">plano</span></h2>
+      </div>
+      <div class="planos-controles">
+        <div class="seg seg-grande" role="radiogroup" aria-label="Planos para">
+          <input type="radio" name="aud" id="aud-ong" value="ong" checked><label for="aud-ong">ONGs e protetores</label>
+          <input type="radio" name="aud" id="aud-empresa" value="empresa"><label for="aud-empresa">Empresas pet</label>
+        </div>
+        <div class="ciclo" role="radiogroup" aria-label="Forma de pagamento">
+          <input type="radio" name="ciclo" id="ciclo-m" value="m" checked><label for="ciclo-m">Mensal</label>
+          <input type="radio" name="ciclo" id="ciclo-a" value="a"><label for="ciclo-a">Anual <span class="ciclo-bonus">2 meses grátis</span></label>
+        </div>
+      </div>
+    </div>
 
-  <div class="planos-head">
-    <h2 class="h2" id="planos-titulo">Escolha para quem é</h2>
-    <div class="seg" role="radiogroup" aria-label="Planos para">
-      <input type="radio" name="aud" id="aud-ong" value="ong" checked><label for="aud-ong">ONGs e protetores</label>
-      <input type="radio" name="aud" id="aud-empresa" value="empresa"><label for="aud-empresa">Empresas pet</label>
+    <div class="plano-grupo" data-aud="ong">
+      <h3 class="sr-only">Planos para ONGs e protetores</h3>
+      <div class="pcards">
+    <article class="pcard pcard-verde" data-plan="abrigo">
+      
+      <header class="pcard-top"><h3 class="pcard-nome">Abrigo</h3><p class="pcard-tag">Para toda ONG e protetor, para sempre</p></header>
+      <div class="pcard-body">
+        <p class="pcard-preco" aria-live="polite"><span class="pcard-rs">R$</span><span class="pcard-num" data-m="0" data-a="0">0</span><span class="pcard-cent" data-cent></span><span class="pcard-per">/mês</span></p>
+        <p class="pcard-nota" data-nota-m="Grátis para sempre" data-nota-a="Grátis para sempre">Grátis para sempre</p>
+        
+        <a class="btn btn-ghost btn-block pcard-cta" href="/cadastro?tipo=ong">Cadastrar minha ONG</a>
+        <p class="pcard-conta"><strong>5</strong> de 16 recursos</p>
+        <ul class="pcard-lista">
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Animais publicados sem limite e pedidos de adoção</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Central Laços: conversas, perfis de lar e mural de necessidades</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Acompanhamento 7, 30 e 90 dias depois da adoção</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Extrato do mês e índice de confiança na sua página</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Feiras, eventos e divulgação no site</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Ficha de saúde com lembretes de vacina, vermífugo e castração</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Triagem dos pedidos com pontuação e filtros</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Modelos de resposta criados pela sua equipe</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Termo de adoção digital com assinatura eletrônica</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Controle de lares temporários</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Equipe com voluntários e permissões</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Relatório mensal em PDF com a sua logo</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Doações por Pix, Pix Automático e cartão, direto na conta da ONG</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Doadores mensais, cadastro e recibos</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Campanha por animal com meta e barra de progresso</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Prestação de contas pública com selo de Transparência</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="pcard pcard-azul" data-plan="cuidar">
+      
+      <header class="pcard-top"><h3 class="pcard-nome">Cuidar</h3><p class="pcard-tag">Para organizar a rotina de quem cuida de muitos</p></header>
+      <div class="pcard-body">
+        <p class="pcard-preco" aria-live="polite"><span class="pcard-rs">R$</span><span class="pcard-num" data-m="29" data-a="24,17">29</span><span class="pcard-cent" data-cent></span><span class="pcard-per">/mês</span></p>
+        <p class="pcard-nota" data-nota-m="ou R$ 290 por ano, com 2 meses grátis" data-nota-a="cobrado R$ 290 por ano · você economiza R$ 58">ou R$ 290 por ano, com 2 meses grátis</p>
+        <p class="pcard-chip">Protetor sem CNPJ: <strong data-prot>R$ 19/mês</strong></p>
+        <a class="btn btn-preto btn-block pcard-cta" href="#fundadores" data-quero="cuidar" data-aud="ong">Quero o Cuidar</a>
+        <p class="pcard-conta"><strong>12</strong> de 16 recursos</p>
+        <ul class="pcard-lista">
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Animais publicados sem limite e pedidos de adoção</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Central Laços: conversas, perfis de lar e mural de necessidades</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Acompanhamento 7, 30 e 90 dias depois da adoção</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Extrato do mês e índice de confiança na sua página</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Feiras, eventos e divulgação no site</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Ficha de saúde com lembretes de vacina, vermífugo e castração</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Triagem dos pedidos com pontuação e filtros</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Modelos de resposta criados pela sua equipe</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Termo de adoção digital com assinatura eletrônica</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Controle de lares temporários</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Até 3 voluntários</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Relatório mensal em PDF com a sua logo</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Doações por Pix, Pix Automático e cartão, direto na conta da ONG</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Doadores mensais, cadastro e recibos</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Campanha por animal com meta e barra de progresso</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Prestação de contas pública com selo de Transparência</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="pcard pcard-laranja pcard-forte" data-plan="instituicao">
+      <p class="pcard-selo">0% de taxa nossa sobre doações</p>
+      <header class="pcard-top"><h3 class="pcard-nome">Instituição</h3><p class="pcard-tag">Para receber doações sem dividir com o site</p></header>
+      <div class="pcard-body">
+        <p class="pcard-preco" aria-live="polite"><span class="pcard-rs">R$</span><span class="pcard-num" data-m="79" data-a="65,83">79</span><span class="pcard-cent" data-cent></span><span class="pcard-per">/mês</span></p>
+        <p class="pcard-nota" data-nota-m="ou R$ 790 por ano, com 2 meses grátis" data-nota-a="cobrado R$ 790 por ano · você economiza R$ 158">ou R$ 790 por ano, com 2 meses grátis</p>
+        
+        <a class="btn btn-laranja btn-block pcard-cta" href="#fundadores" data-quero="instituicao" data-aud="ong">Quero o Instituição</a>
+        <p class="pcard-conta"><strong>16</strong> de 16 recursos</p>
+        <ul class="pcard-lista">
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Animais publicados sem limite e pedidos de adoção</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Central Laços: conversas, perfis de lar e mural de necessidades</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Acompanhamento 7, 30 e 90 dias depois da adoção</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Extrato do mês e índice de confiança na sua página</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Feiras, eventos e divulgação no site</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Ficha de saúde com lembretes de vacina, vermífugo e castração</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Triagem dos pedidos com pontuação e filtros</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Modelos de resposta criados pela sua equipe</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Termo de adoção digital com assinatura eletrônica</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Controle de lares temporários</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Voluntários ilimitados e várias unidades</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Relatório mensal em PDF com a sua logo</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Doações por Pix, Pix Automático e cartão, direto na conta da ONG</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Doadores mensais, cadastro e recibos</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Campanha por animal com meta e barra de progresso</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Prestação de contas pública com selo de Transparência</span></li>
+        </ul>
+      </div>
+    </article>
+      </div>
+      <p class="planos-rodape">Uma empresa pode pagar o plano da sua ONG pelo patrocínio. Você aceita ou recusa quem patrocina.</p>
+    </div>
+
+    <div class="plano-grupo" data-aud="empresa">
+      <h3 class="sr-only">Planos para empresas pet</h3>
+      <div class="pcards">
+    <article class="pcard pcard-verde" data-plan="parceiro">
+      
+      <header class="pcard-top"><h3 class="pcard-nome">Parceiro</h3><p class="pcard-tag">O que o termo de parceria garante, para sempre</p></header>
+      <div class="pcard-body">
+        <p class="pcard-preco" aria-live="polite"><span class="pcard-rs">R$</span><span class="pcard-num" data-m="0" data-a="0">0</span><span class="pcard-cent" data-cent></span><span class="pcard-per">/mês</span></p>
+        <p class="pcard-nota" data-nota-m="Grátis para sempre" data-nota-a="Grátis para sempre">Grátis para sempre</p>
+        
+        <a class="btn btn-ghost btn-block pcard-cta" href="/cadastro?tipo=empresa">Ser parceiro</a>
+        <p class="pcard-conta"><strong>4</strong> de 13 recursos</p>
+        <ul class="pcard-lista">
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Perfil verificado e vitrine de parceiros</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Participação nas feiras e eventos</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Divulgação no site</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Mural de necessidades das ONGs e extrato de impacto</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Cupom no e-mail de 7 dias do adotante da sua cidade (só para quem aceitou)</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Botão de agendamento no seu perfil</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Painel de visualizações, cliques e cupons usados</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Avaliações verificadas de adotantes</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Plano Cuidar pago para uma ONG que aceitar o patrocínio</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Selo Empresa Amiga no seu perfil e no da ONG</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Relatório de impacto trimestral, pronto para ESG</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Campanha mensal assinada pelas duas marcas</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Até 3 unidades</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="pcard pcard-rosa" data-plan="destaque">
+      
+      <header class="pcard-top"><h3 class="pcard-nome">Parceiro Destaque</h3><p class="pcard-tag">Para chegar a quem acabou de adotar no bairro</p></header>
+      <div class="pcard-body">
+        <p class="pcard-preco" aria-live="polite"><span class="pcard-rs">R$</span><span class="pcard-num" data-m="49" data-a="40,83">49</span><span class="pcard-cent" data-cent></span><span class="pcard-per">/mês</span></p>
+        <p class="pcard-nota" data-nota-m="ou R$ 490 por ano, com 2 meses grátis" data-nota-a="cobrado R$ 490 por ano · você economiza R$ 98">ou R$ 490 por ano, com 2 meses grátis</p>
+        
+        <a class="btn btn-preto btn-block pcard-cta" href="#fundadores" data-quero="destaque" data-aud="empresa">Quero o Destaque</a>
+        <p class="pcard-conta"><strong>8</strong> de 13 recursos</p>
+        <ul class="pcard-lista">
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Perfil verificado e vitrine de parceiros</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Participação nas feiras e eventos</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Divulgação no site</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Mural de necessidades das ONGs e extrato de impacto</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Cupom no e-mail de 7 dias do adotante da sua cidade (só para quem aceitou)</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Botão de agendamento no seu perfil</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Painel de visualizações, cliques e cupons usados</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Avaliações verificadas de adotantes</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Plano Cuidar pago para uma ONG que aceitar o patrocínio</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Selo Empresa Amiga no seu perfil e no da ONG</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Relatório de impacto trimestral, pronto para ESG</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Campanha mensal assinada pelas duas marcas</span></li>
+          <li class="nao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="sr-only">Não incluso: </span>Até 3 unidades</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="pcard pcard-laranja pcard-forte" data-plan="impacto">
+      <p class="pcard-selo">Inclui patrocínio de 1 ONG</p>
+      <header class="pcard-top"><h3 class="pcard-nome">Parceiro Impacto</h3><p class="pcard-tag">Para contar, com números, o bem que a empresa faz</p></header>
+      <div class="pcard-body">
+        <p class="pcard-preco" aria-live="polite"><span class="pcard-rs">R$</span><span class="pcard-num" data-m="149" data-a="124,17">149</span><span class="pcard-cent" data-cent></span><span class="pcard-per">/mês</span></p>
+        <p class="pcard-nota" data-nota-m="ou R$ 1.490 por ano, com 2 meses grátis" data-nota-a="cobrado R$ 1.490 por ano · você economiza R$ 298">ou R$ 1.490 por ano, com 2 meses grátis</p>
+        
+        <a class="btn btn-laranja btn-block pcard-cta" href="#fundadores" data-quero="impacto" data-aud="empresa">Quero o Impacto</a>
+        <p class="pcard-conta"><strong>13</strong> de 13 recursos</p>
+        <ul class="pcard-lista">
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Perfil verificado e vitrine de parceiros</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Participação nas feiras e eventos</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Divulgação no site</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Mural de necessidades das ONGs e extrato de impacto</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Cupom no e-mail de 7 dias do adotante da sua cidade (só para quem aceitou)</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Botão de agendamento no seu perfil</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Painel de visualizações, cliques e cupons usados</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Avaliações verificadas de adotantes</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Plano Cuidar pago para uma ONG que aceitar o patrocínio</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Selo Empresa Amiga no seu perfil e no da ONG</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Relatório de impacto trimestral, pronto para ESG</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Campanha mensal assinada pelas duas marcas</span></li>
+          <li class="sim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Até 3 unidades</span></li>
+        </ul>
+      </div>
+    </article>
+      </div>
+      <p class="planos-rodape">Nas feiras, todo parceiro continua com o mesmo espaço. Plano pago nunca tira lugar de quem é gratuito.</p>
     </div>
   </div>
+</section>
 
-  <div class="plano-grupo" data-aud="ong">
-    <h3 class="sr-only">Planos para ONGs e protetores</h3>
-    <article class="plano-gratis">
-      <div>
-        <p class="plano-nome">Abrigo</p>
-        <p class="plano-preco">R$ 0 <small>para sempre</small></p>
-      </div>
-      <ul>
-        <li>Perfil verificado e animais publicados sem limite</li>
-        <li>Pedidos de adoção, termo para imprimir e QR code</li>
-        <li>Central Laços: conversas, perfis de lar, mural de necessidades</li>
-        <li>Acompanhamento de 7, 30 e 90 dias depois da adoção</li>
-        <li>Extrato do mês e índice de confiança na sua página</li>
-        <li>Feiras, eventos e divulgação no site</li>
-      </ul>
-    </article>
-    <div class="planos-pagos">
-      <article class="plano">
-        <p class="plano-nome">Cuidar</p>
-        <p class="plano-preco">R$ 29 <small>por mês</small></p>
-        <p class="plano-alt">R$ 290 por ano · protetor sem CNPJ: R$ 19 por mês ou R$ 190 por ano</p>
-        <p class="plano-para">Para organizar a rotina de quem cuida de muitos animais.</p>
-        <p class="plano-mais">Tudo do Abrigo, mais:</p>
-        <ul>
-          <li>Ficha de saúde com lembretes de vacina, vermífugo e castração</li>
-          <li>Triagem dos pedidos com pontuação e filtros</li>
-          <li>Modelos de resposta criados pela sua equipe na Central</li>
-          <li>Termo de adoção digital com assinatura eletrônica</li>
-          <li>Controle de lares temporários</li>
-          <li>Até 3 voluntários com permissões</li>
-          <li>Relatório mensal em PDF com a sua logo</li>
-        </ul>
-        <a class="btn btn-sm btn-ghost plano-cta" href="#fundadores" data-quero="cuidar" data-aud="ong">Quero o Cuidar</a>
-      </article>
-      <article class="plano plano-forte">
-        <p class="plano-selo">0% de taxa sobre doações</p>
-        <p class="plano-nome">Instituição</p>
-        <p class="plano-preco">R$ 79 <small>por mês</small></p>
-        <p class="plano-alt">R$ 790 por ano</p>
-        <p class="plano-para">Para receber doações sem perder uma parte de cada uma.</p>
-        <p class="plano-mais">Tudo do Cuidar, mais:</p>
-        <ul>
-          <li>Doações avulsas e mensais por Pix, Pix Automático e cartão, direto na conta da ONG</li>
-          <li>Cadastro de doadores e recibos</li>
-          <li>Campanha por animal, como a cirurgia de um resgatado</li>
-          <li>Página pública de prestação de contas com selo de Transparência</li>
-          <li>Voluntários ilimitados e várias unidades</li>
-        </ul>
-        <a class="btn btn-sm btn-laranja plano-cta" href="#fundadores" data-quero="instituicao" data-aud="ong">Quero o Instituição</a>
-      </article>
+<section class="container section conta-zona" aria-labelledby="conta-titulo">
+  <p class="eyebrow" style="--eyebrow-c:var(--azul)">Faça a conta</p>
+  <h2 class="h2" id="conta-titulo">Quanto o plano vale para você</h2>
+  <div class="contas" data-aud-calc="ong">
+    <div class="conta">
+      <h3>Custo do Cuidar por animal</h3>
+      <label class="conta-label" for="calc-animais">Animais sob cuidado da ONG: <strong data-out="animais">40</strong></label>
+      <input class="conta-range" type="range" id="calc-animais" min="5" max="300" step="5" value="40">
+      <p class="conta-big"><span data-out="porAnimal">R$ 0,73</span><small>por animal, por mês</small></p>
+      <p class="conta-nota">Ficha de saúde, lembretes de vacina e triagem para todos eles pelo mesmo valor.</p>
     </div>
-    <p class="small muted mt-2">Uma empresa pode pagar o plano da sua ONG pelo patrocínio. Você aceita ou recusa quem patrocina.</p>
+    <div class="conta conta-escura">
+      <h3>Doações: Instituição ou vaquinha</h3>
+      <label class="conta-label" for="calc-doacoes">Doações por mês: <strong data-out="total">R$ 5.000</strong></label>
+      <input class="conta-range" type="range" id="calc-doacoes" min="500" max="30000" step="500" value="5000">
+      <label class="conta-label" for="calc-ticket">Valor médio de cada doação: <strong data-out="ticket">R$ 100</strong></label>
+      <input class="conta-range" type="range" id="calc-ticket" min="10" max="500" step="10" value="100">
+      <div class="conta-duelo">
+        <p><small>Vaquinha online (6,4% + R$ 0,50 por doação)</small><strong data-out="vaquinha">R$ 345</strong></p>
+        <p><small>Instituição (R$ 79 + R$ 1,99 por Pix do intermediador)</small><strong data-out="nosso">R$ 178</strong></p>
+      </div>
+      <p class="conta-big" data-out-wrap="saldo"><span data-out="saldo">R$ 167</span><small data-out="saldoTxt">a mais por mês na conta da ONG</small></p>
+    </div>
   </div>
-
-  <div class="plano-grupo" data-aud="empresa">
-    <h3 class="sr-only">Planos para empresas pet</h3>
-    <article class="plano-gratis">
-      <div>
-        <p class="plano-nome">Parceiro</p>
-        <p class="plano-preco">R$ 0 <small>como no termo de parceria</small></p>
-      </div>
-      <ul>
-        <li>Perfil verificado e vitrine de parceiros</li>
-        <li>Participação nas feiras e eventos</li>
-        <li>Divulgação no site</li>
-        <li>Mural de necessidades das ONGs na Central Laços</li>
-        <li>Extrato do impacto da sua empresa</li>
-      </ul>
-    </article>
-    <div class="planos-pagos">
-      <article class="plano">
-        <p class="plano-nome">Parceiro Destaque</p>
-        <p class="plano-preco">R$ 49 <small>por mês</small></p>
-        <p class="plano-alt">R$ 490 por ano</p>
-        <p class="plano-para">Para chegar a quem acabou de adotar no seu bairro.</p>
-        <p class="plano-mais">Tudo do Parceiro, mais:</p>
-        <ul>
-          <li>Cupom "kit primeiro mês" no e-mail de 7 dias do adotante da sua cidade, só para quem aceitou receber</li>
-          <li>Botão de agendamento no seu perfil</li>
-          <li>Painel de visualizações, cliques e cupons usados</li>
-          <li>Avaliações verificadas de adotantes</li>
-        </ul>
-        <a class="btn btn-sm btn-ghost plano-cta" href="#fundadores" data-quero="destaque" data-aud="empresa">Quero o Destaque</a>
-      </article>
-      <article class="plano plano-forte">
-        <p class="plano-selo">Inclui patrocínio de 1 ONG</p>
-        <p class="plano-nome">Parceiro Impacto</p>
-        <p class="plano-preco">R$ 149 <small>por mês</small></p>
-        <p class="plano-alt">R$ 1.490 por ano</p>
-        <p class="plano-para">Para a empresa que quer contar, com números, o bem que faz.</p>
-        <p class="plano-mais">Tudo do Destaque, mais:</p>
-        <ul>
-          <li>Plano Cuidar pago para uma ONG que aceitar o patrocínio</li>
-          <li>Selo "Empresa Amiga" no seu perfil e no da ONG</li>
-          <li>Relatório de impacto trimestral, pronto para ESG</li>
-          <li>Campanha mensal assinada pelas duas marcas</li>
-          <li>Até 3 unidades</li>
-        </ul>
-        <a class="btn btn-sm btn-laranja plano-cta" href="#fundadores" data-quero="impacto" data-aud="empresa">Quero o Impacto</a>
-      </article>
+  <div class="contas" data-aud-calc="empresa">
+    <div class="conta conta-escura">
+      <h3>Retorno do Parceiro Destaque</h3>
+      <label class="conta-label" for="calc-clientes">Clientes novos por mês vindos do cupom: <strong data-out="clientes">2</strong></label>
+      <input class="conta-range" type="range" id="calc-clientes" min="1" max="30" step="1" value="2">
+      <label class="conta-label" for="calc-gasto">Quanto cada cliente gasta por mês: <strong data-out="gasto">R$ 80</strong></label>
+      <input class="conta-range" type="range" id="calc-gasto" min="20" max="500" step="10" value="80">
+      <p class="conta-big"><span data-out="retorno">R$ 160</span><small data-out="retornoTxt">por mês · 3,3 vezes o valor do plano</small></p>
+      <p class="conta-nota">Os números são os seus. A conta é simples: clientes novos vezes o gasto de cada um, comparado com R$ 49.</p>
     </div>
-    <p class="small muted mt-2">Nas feiras, todo parceiro continua com o mesmo espaço. Plano pago nunca tira lugar de quem é gratuito.</p>
+    <div class="conta">
+      <h3>Patrocínio por ONG</h3>
+      <p class="conta-nota">Com o Parceiro Impacto, R$ 29 dos R$ 149 viram o plano Cuidar de uma ONG da sua cidade. Na Cota Bairro, R$ 249 cuidam de 5 ONGs de uma vez.</p>
+      <p class="conta-big"><span>R$ 49,80</span><small>por ONG, por mês, na Cota Bairro</small></p>
+      <a class="btn btn-azul" href="#patrocinio-titulo">Ver as cotas</a>
+    </div>
   </div>
 </section>
 
 <section class="container section" aria-labelledby="patrocinio-titulo" style="padding-top:0">
-  <h2 class="h2" id="patrocinio-titulo">Patrocínio: a empresa paga, a ONG recebe</h2>
+  <p class="eyebrow" style="--eyebrow-c:var(--rosa)">Patrocínio</p>
+  <h2 class="h2" id="patrocinio-titulo">A empresa paga, a ONG recebe</h2>
   <p class="lead" style="max-width:60ch">Sua empresa paga o plano de uma ou mais ONGs e recebe selo público, nota fiscal e um relatório do que o apoio gerou.</p>
-  <table class="tabela-guia mt-2"><thead><tr><th>Cota</th><th>Por mês</th><th>O que cobre</th></tr></thead><tbody>
-    <tr><td>Padrinho</td><td>R$ 29</td><td>Plano Cuidar de 1 ONG</td></tr>
-    <tr><td>Padrinho Plus</td><td>R$ 79</td><td>Plano Instituição de 1 ONG</td></tr>
-    <tr><td>Cota Bairro</td><td>R$ 249</td><td>Plano Cuidar de 5 ONGs da mesma cidade, selo regional e menção no resumo semanal enviado aos adotantes</td></tr>
-  </tbody></table>
-  <p class="mt-2"><a class="btn btn-azul" href="#fundadores" data-quero="padrinho" data-aud="empresa">Quero patrocinar uma ONG</a></p>
+  <div class="cotas">
+    <article class="cota cota-azul"><p class="cota-nome">Padrinho</p><p class="cota-preco"><span>R$</span>29<small>/mês</small></p><p class="cota-cobre">Plano Cuidar de <strong>1 ONG</strong></p></article>
+    <article class="cota cota-laranja"><p class="cota-nome">Padrinho Plus</p><p class="cota-preco"><span>R$</span>79<small>/mês</small></p><p class="cota-cobre">Plano Instituição de <strong>1 ONG</strong></p></article>
+    <article class="cota cota-rosa"><p class="cota-selo">Mais impacto</p><p class="cota-nome">Cota Bairro</p><p class="cota-preco"><span>R$</span>249<small>/mês</small></p><p class="cota-cobre">Plano Cuidar de <strong>5 ONGs</strong> da mesma cidade, selo regional e menção no resumo semanal aos adotantes</p></article>
+  </div>
+  <p class="mt-3"><a class="btn btn-azul" href="#fundadores" data-quero="padrinho" data-aud="empresa">Quero patrocinar uma ONG</a></p>
   <p class="small muted mt-2">O patrocinador nunca vê dados de adotantes. Se o patrocínio acabar, a ONG volta ao plano Abrigo sem perder nada.</p>
 </section>
 

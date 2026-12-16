@@ -28,7 +28,7 @@ async function fundadoresCard(el) {
   const ativos = rows.filter((r) => r.status !== "desistiu");
   const potencial = ativos.reduce((s, r) => s + (PLAN_PRICE[r.plan] || 0), 0);
   const ong = ativos.filter((r) => r.audience === "ong").length, emp = ativos.length - ong;
-  el.innerHTML = `<div class="team-card"><div class="team-card-head"><h2>Lista de fundadores dos planos</h2><a class="btn btn-sm btn-branco" href="/planos" target="_blank">Ver página</a></div>
+  el.innerHTML = `<div class="team-card"><div class="team-card-head"><h2>Lista de fundadores dos planos</h2><span class="flex gap-1"><a class="btn btn-sm btn-branco" href="/planos" target="_blank">Ver página</a><a class="btn btn-sm btn-azul" href="/painel-previa">Prévia dos painéis</a></span></div>
     <p class="muted small">${ativos.length} ${ativos.length === 1 ? "interessado" : "interessados"} (${ong} ONGs, ${emp} empresas). Se todos assinarem o plano que marcaram: <strong>${brl(potencial)} por mês</strong>, antes de taxas e impostos.</p>
     ${rows.length ? `<div class="table-scroll"><table class="tabela-guia"><thead><tr><th>Quando</th><th>Quem</th><th>Plano</th><th>Contato</th><th>Situação</th></tr></thead><tbody>
       ${rows.map((r) => `<tr><td>${new Date(r.created_at).toLocaleDateString("pt-BR")}</td>
