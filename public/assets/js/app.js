@@ -126,6 +126,7 @@ async function renderUserArea() {
       </button>
       <div class="dropdown" role="menu">
         <a role="menuitem" href="/minha-conta">${icons.user} Minha conta</a>
+        <a role="menuitem" href="/central">${icons.chat} Central Laços</a>
         <a role="menuitem" href="/minha-conta#notificacoes">${icons.bell} Notificações ${unread ? `<span class="chip chip-laranja" style="margin-left:auto">${unread}</span>` : ""}</a>
         ${p.account_type === "pessoa" ? `<a role="menuitem" href="/minha-conta#pedidos">${icons.heart} Meus pedidos de adoção</a>` : ""}
         <a role="menuitem" href="/painel">${icons.home} ${p.account_type === "pessoa" ? "Meus anúncios" : "Painel da organização"}</a>

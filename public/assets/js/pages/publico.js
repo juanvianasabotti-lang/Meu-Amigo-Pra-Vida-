@@ -136,9 +136,11 @@ async function orgPage() {
     if (!o) { noindex(); box.innerHTML = emptyState({ title: "Organização não encontrada", text: "Ela pode não estar mais ativa.", cta: `<a class="btn" href="/ongs">Ver ONGs</a>` }); return; }
     const isOng = ["ong", "protetor_independente"].includes(o.kind);
     setMeta(o.trade_name, o.tagline || o.description || "");
-    const [{ data: animals }, { data: events }] = await Promise.all([
+    const [{ data: animals }, { data: events }, trust, { data: needs }] = await Promise.all([
       isOng ? sb.from("animals").select(ANIMAL_CARD_COLS).eq("organization_id", o.id).in("status", ["disponivel", "em_processo"]).order("approved_at", { ascending: false }).limit(24) : Promise.resolve({ data: [] }),
       sb.from("events").select("slug,title,summary,kind,starts_at,is_online,location_name,city,state").eq("organization_id", o.id).eq("status", "publicado").gte("starts_at", new Date(Date.now() - 86400000).toISOString()).order("starts_at").limit(6),
+      isOng ? sb.rpc("org_trust", { p_org: o.id }).catch(() => null) : Promise.resolve(null),
+      isOng ? (async () => { try { return await sb.from("org_needs").select("id,title,category,quantity,unit,status").eq("org_id", o.id).in("status", ["aberta", "assumida"]).order("created_at", { ascending: false }).limit(6); } catch { return { data: [] }; } })() : Promise.resolve({ data: [] }),
     ]);
     box.innerHTML = `
     <div class="poster poster-solo ${isOng ? "azul" : "rosa"}">
@@ -167,6 +169,7 @@ async function orgPage() {
         ${isOng && o.pix_key ? `<h3 class="mt-3" style="font-size:1.1rem">Doe via Pix</h3>${pixBox(o)}<p class="small muted mt-1">O valor vai direto para a organização.</p>` : ""}
       </div>
     </div>
+    ${isOng ? orgTrustBlock(o, trust, needs || []) : ""}
     ${isOng ? `<h2 class="h2 mb-3">Esperando um lar em <span class="hl hl-amarelo">${esc(o.trade_name)}</span></h2>
       ${animals?.length ? `<div class="pets-grid" data-pets>${animals.map((a) => petCard(a)).join("")}</div>` : `<p class="muted">Nenhum animal disponível agora. Volte em breve!</p>`}` : ""}
     ${events?.length ? `<h2 class="h2 mt-4 mb-3">Próximos eventos</h2><div class="grid grid-3">${events.map(eventCard).join("")}</div>` : ""}`;
@@ -174,6 +177,31 @@ async function orgPage() {
     if (animals?.length) bindFavorites($("[data-pets]", box), animals.map((a) => a.id));
   } catch (e) { box.innerHTML = errorState(e); }
   done(box);
+}
+
+// Índice de confiança + pedidos de ajuda abertos (vindos da central Laços)
+const NEED_LABEL = { racao: "Ração", castracao: "Castração", vacina: "Vacinas", medicamento: "Medicamentos", areia: "Areia", cobertor: "Cobertores", transporte: "Transporte", material: "Material", outro: "Outro" };
+function orgTrustBlock(o, t, needs) {
+  if (!t && !needs.length) return "";
+  const forming = !t || t.level === "em_formacao";
+  const score = forming ? null : t.score;
+  const ring = score == null ? "" : `<div class="lring" style="--deg:${Math.round(score * 3.6)}deg"><span>${score}</span></div>`;
+  const facts = t ? [
+    t.response_hours != null ? `Responde pedidos em <strong>${t.response_hours < 24 ? "menos de 1 dia" : `${Math.round(t.response_hours / 24)} dias`}</strong> em média` : "",
+    t.adoptions ? `<strong>${t.adoptions}</strong> ${t.adoptions === 1 ? "adoção concluída" : "adoções concluídas"} no último ano` : "",
+    t.followups_due ? `Acompanhou <strong>${t.followups_done} de ${t.followups_due}</strong> adoções depois da entrega` : "",
+    t.needs_done ? `<strong>${t.needs_done}</strong> ${t.needs_done === 1 ? "pedido de ajuda atendido" : "pedidos de ajuda atendidos"} por empresas` : "",
+  ].filter(Boolean) : [];
+  return `<div class="grid grid-2 mb-4" style="align-items:start">
+    <div class="card card-pad" data-reveal="up"><h2 class="h3">Índice de confiança</h2>
+      <div class="flex items-center gap-2">${ring}<p class="mb-0">${forming ? "Organização nova por aqui: o índice aparece depois das primeiras adoções feitas pelo site." : "Calculado pelo próprio site com o que a organização faz aqui: rapidez nas respostas, adoções concluídas, acompanhamento depois da entrega e perfil completo."}</p></div>
+      ${facts.length ? `<ul class="mt-2 mb-0">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}
+    </div>
+    <div class="card card-pad" data-reveal="up" style="--delay:.1s"><h2 class="h3">Do que ${esc(o.trade_name)} precisa agora</h2>
+      ${needs.length ? `<ul class="org-needs">${needs.map((n) => `<li><span class="chip chip-amarelo">${esc(NEED_LABEL[n.category] || "Outro")}</span> <span>${esc(n.title)}${n.quantity ? ` · ${esc(n.quantity)} ${esc(n.unit || "")}` : ""}</span>${n.status === "assumida" ? `<span class="chip chip-soft">Uma empresa assumiu</span>` : ""}</li>`).join("")}</ul>
+        <p class="small muted mb-1">Tem um petshop, clínica ou empresa? Assuma um pedido pela central e a entrega fica registrada no extrato das duas.</p>
+        <a class="btn btn-sm btn-laranja" href="/central?e=mural">Quero ajudar como empresa</a>` : `<p class="muted mb-0">Nenhum pedido de ajuda em aberto agora.</p>`}
+    </div></div>`;
 }
 
 // ---------------------------------------------------------------------------

@@ -103,6 +103,7 @@ async function renderOrganizacao() {
   <div class="dash-title"><h1>${org ? (isOng ? "Minha ONG" : "Minha empresa") : `Cadastro da ${isOng ? "ONG" : "empresa"} · etapa 2 de 2`}</h1>
     ${org?.status === "aprovada" ? `<a class="btn btn-sm btn-ghost" href="/organizacao/${esc(org.slug)}">Ver página pública</a>` : ""}</div>
   ${orgStatusBanner(org)}
+  ${org?.status === "aprovada" ? `<a class="lacos-cta mb-3" href="/central">${icons.chat}<span><strong>Central Laços</strong>${isOng ? "Conversas com adotantes, parcerias, pedidos de ajuda a empresas e o extrato do mês da sua ONG." : "Mural de necessidades das ONGs perto de você, conversas e o extrato do impacto da sua empresa."}</span>${icons.arrow}</a>` : ""}
   ${org?.status === "aprovada" ? `<div class="notice info mb-3">${icons.shield}<p>Por segurança, alterar <strong>nome, tipo, chave Pix, logo, site ou WhatsApp</strong> envia a organização para uma nova verificação rápida pela nossa equipe.</p></div>` : ""}
   <form class="form" novalidate data-org-form>
     <div class="card card-pad form">
@@ -524,7 +525,7 @@ async function renderPedidos() {
       <div><h3>${esc(pp?.full_name || "Candidato(a)")} → ${esc(a.animals?.name || "")}</h3><p>${pp ? `${esc(pp.city || "")} - ${esc(pp.state || "")} · ` : ""}recebido ${esc(timeAgo(a.created_at))}</p></div>
       <div class="actions">${statusPill(a.status, L.adoption)}<a class="btn btn-sm btn-azul" href="/painel/pedidos/${esc(a.id)}">Abrir</a></div></div>`;
   };
-  view.innerHTML = `<div class="dash-title"><h1>Pedidos recebidos</h1></div>
+  view.innerHTML = `<div class="dash-title"><h1>Pedidos recebidos</h1><a class="btn btn-sm btn-branco" href="/central?e=adocao">${icons.chat} Conversar na central</a></div>
   ${data?.length ? `<h2 class="h3">Em andamento (${groups.abertos.length})</h2><div class="list mb-3">${groups.abertos.map(item).join("") || `<p class="muted">Nenhum pedido em andamento.</p>`}</div>
     ${groups.encerrados.length ? `<details><summary class="bold" style="cursor:pointer">Encerrados (${groups.encerrados.length})</summary><div class="list mt-2">${groups.encerrados.map(item).join("")}</div></details>` : ""}`
     : emptyState({ title: "Nenhum pedido ainda", text: "Quando alguém pedir para adotar um dos seus animais, o questionário completo aparece aqui.", art: icons.heart })}`;
@@ -545,7 +546,7 @@ async function renderPedido(id) {
   const nextSteps = FLOW.filter((s, i) => i > idx);
   view.innerHTML = `
   <a class="link small" href="/painel#pedidos">← Pedidos recebidos</a>
-  <div class="dash-title mt-2"><h1>${esc(person?.full_name || "Candidato(a)")} quer adotar ${esc(a.animals.name)}</h1>${statusPill(a.status, L.adoption)}</div>
+  <div class="dash-title mt-2"><h1>${esc(person?.full_name || "Candidato(a)")} quer adotar ${esc(a.animals.name)}</h1><div class="flex gap-1 items-center">${statusPill(a.status, L.adoption)}<a class="btn btn-sm btn-branco" href="/central?c=a:${esc(a.id)}">${icons.chat} Abrir conversa</a></div></div>
   ${open ? `<div class="card card-pad mb-3"><h2 class="h3">Próximo passo</h2><div class="flex gap-1 wrap">
      ${nextSteps.map((s) => `<button class="btn btn-sm ${s === "concluido" ? "btn-rosa" : "btn-azul"}" type="button" data-step="${s}">${esc(L.adoption[s])}</button>`).join("")}
      <button class="btn btn-sm btn-ghost" type="button" data-step="recusado">Não aprovar</button></div>

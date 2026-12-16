@@ -158,7 +158,8 @@ async function renderPedidos() {
   const { data } = await sb.from("adoption_applications")
     .select("id,status,created_at,updated_at,animals(name,slug,species,animal_photos(storage_path,is_cover,position))")
     .eq("applicant_id", ctx.profile.id).order("created_at", { ascending: false });
-  view.innerHTML = `<div class="dash-title"><h1>Meus pedidos de adoção</h1><a class="btn btn-sm btn-laranja" href="/adote">Ver animais</a></div>
+  view.innerHTML = `<a class="lacos-cta mb-3" href="/central?e=lar">${icons.home}<span><strong>Adoção ao contrário</strong>Crie seu perfil de lar e deixe as ONGs verificadas encontrarem o animal certo para você.</span>${icons.arrow}</a>
+  <div class="dash-title"><h1>Meus pedidos de adoção</h1><a class="btn btn-sm btn-laranja" href="/adote">Ver animais</a></div>
   ${data?.length ? `<div class="list">${data.map((a) => {
     const c = a.animals ? coverPath(a.animals) : null;
     return `<div class="list-item" data-reveal="up">
@@ -180,7 +181,7 @@ async function renderPedido(id) {
   <a class="link small" href="/minha-conta#pedidos">← Meus pedidos</a>
   <div class="dash-title mt-2"><div class="flex items-center gap-2"><div class="org-logo">${c ? `<img src="${esc(photoUrl(c))}" alt="">` : ""}</div>
     <div><h1>${esc(a.animals.name)}</h1><p class="muted mb-0">Anunciado por ${esc(a.animals.publisher_name)} · ${esc(a.animals.city)} - ${esc(a.animals.state)}</p></div></div>
-    ${statusPill(a.status, L.adoption)}</div>
+    <div class="flex gap-1 items-center">${statusPill(a.status, L.adoption)}<a class="btn btn-sm btn-branco" href="/central?c=a:${esc(a.id)}">${icons.chat} Abrir conversa</a></div></div>
   ${["aprovado", "concluido"].includes(a.status) ? `<div class="notice ok mb-3">${icons.check}<p>Seu pedido foi aprovado! Baixe o termo, leia com calma, preencha seus dados e leve assinado na entrega. <a class="btn btn-sm btn-laranja" style="margin-left:8px" href="/termo-adocao?animal=${esc(a.animals.slug)}">${icons.download} Termo de adoção de ${esc(a.animals.name)}</a></p></div>` : ""}
   <div class="grid grid-2" style="align-items:start">
     <div class="card card-pad"><h2 class="h3">Conversa</h2><div class="chat" data-chat aria-live="polite"></div>
